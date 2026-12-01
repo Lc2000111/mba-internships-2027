@@ -19,6 +19,7 @@ Run locally:  .venv/bin/python scripts/agent.py
 
 import json
 import os
+from functools import partial
 import re
 import ssl
 import sys
@@ -44,7 +45,8 @@ try:  # python.org builds on macOS ship without CA certificates
 except ImportError:
     SSL_CONTEXT = ssl.create_default_context(cafile="/etc/ssl/cert.pem" if Path("/etc/ssl/cert.pem").exists() else None)
 
-# Workday career sites: (company, host, tenant, site, search queries)
+HK_QUERIES = ["Hong Kong intern", "Hong Kong 2027"]
+# Workday career sites: (company, host, tenant, site, search queries[, mba_only])
 WORKDAY_SITES = [
     ("Amgen", "amgen.wd1", "amgen", "Careers", ["MBA"]),
     ("Adobe", "adobe.wd5", "adobe", "external_experienced", ["MBA"]),
@@ -60,16 +62,64 @@ WORKDAY_SITES = [
     # Hong Kong / Chinese brokers (their summer internships mostly post in spring)
     ("Haitong International", "htisec.wd3", "htisec", "hti_careers", ["intern", "2027 Summer"], False),
     ("CITIC CLSA", "citicclsa.wd3", "citicclsa", "External", ["Internship", "Intern Hong Kong", "Summer Internship Programme"], False),
+    # Hong Kong buy-side: private equity, credit, secondaries, pensions, asset managers, hedge funds
+    *[(name, host, host.split(".")[0], site, HK_QUERIES, False) for name, host, site in [
+        ("Blackstone", "blackstone.wd1", "Blackstone_Careers"),
+        ("Blackstone", "blackstone.wd1", "Blackstone_Campus_Careers"),
+        ("Carlyle", "carlyle.wd1", "Carlyle"),
+        ("Bain Capital", "baincapital.wd1", "External_Public"),
+        ("Ares", "aresmgmt.wd1", "External"),
+        ("Apollo", "athene.wd5", "Apollo_Careers"),
+        ("Brookfield", "brookfield.wd5", "brookfield"),
+        ("HarbourVest", "harbourvest.wd5", "HVP"),
+        ("Hamilton Lane", "hamiltonlane.wd108", "Search"),
+        ("Ardian", "ardian.wd103", "ArdianCareers"),
+        ("CPP Investments", "cppib.wd10", "cppinvestments"),
+        ("Ontario Teachers'", "otppb.wd3", "OntarioTeachers_Careers"),
+        ("PSP Investments", "investpsp.wd3", "psp_careers"),
+        ("Morgan Stanley", "ms.wd5", "External"),
+        ("Fidelity International", "fil.wd3", "001"),
+        ("BlackRock", "blackrock.wd1", "BlackRock_Professional"),
+        ("PIMCO", "pimco.wd1", "pimco-careers"),
+        ("Eastspring", "prudential.wd3", "prudential_eastspring"),
+        ("AllianceBernstein", "abglobal.wd1", "alliancebernsteincareers"),
+        ("abrdn", "abrdn.wd3", "abrdn"),
+        ("Manulife Investment Management", "manulife.wd3", "MFCJH_Jobs"),
+        ("T. Rowe Price", "troweprice.wd5", "TRowePriceInternational"),
+        ("Franklin Templeton", "franklintempleton.wd5", "Primary-External-1"),
+        ("Neuberger Berman", "nb.wd1", "NBCareers"),
+        ("State Street", "statestreet.wd1", "Global"),
+    ]],
+    ("Brevan Howard", "wd3.myworkdaysite.com", "brevanhoward", "BH_ExternalCareers", HK_QUERIES, False),
 ]
 # Greenhouse job boards: (company, board token). Hong Kong finance internships only.
 GREENHOUSE_BOARDS = [
+    # hedge funds / multi-managers
     ("Point72", "point72"), ("Schonfeld", "schonfeld"), ("ExodusPoint", "exoduspoint"),
+    ("Qube Research & Technologies", "quberesearchandtechnologies"), ("Verition", "veritiongroupllc"),
+    ("Verition", "veritiongroupllcinternships"), ("Marshall Wace", "marshallwace"), ("Marshall Wace", "mwinternshipprogram"),
+    ("Marshall Wace", "mw-tech-grad"), ("Man Group", "mangroup"), ("Dymon Asia", "dymonasiacapitalsingaporepteltd"),
+    # trading firms
     ("Jump Trading", "jumptrading"), ("IMC Trading", "imc"), ("Tower Research Capital", "towerresearchcapital"),
     ("Squarepoint Capital", "squarepointcapital"), ("Flow Traders", "flowtraders"), ("Jane Street", "janestreet"),
-    ("DRW", "drweng"),
+    ("DRW", "drweng"), ("Hudson River Trading", "wehrtyou"), ("Optiver", "optiverus"),
+    ("Maven Securities", "mavensecuritiesholdingltd"), ("Eclipse Trading", "eclipsetrading"),
+    ("Y-Intercept", "yintercepthongkonglimited"),
+    # private equity, growth, secondaries
+    ("KKR", "stage"), ("KKR", "staged"), ("TPG", "tpgcareers"), ("EQT", "eqtpartners"),
+    ("Warburg Pincus", "warburgpincusllc"), ("General Atlantic", "generalatlantic"), ("StepStone", "stepstone"),
+    ("Lexington Partners", "lexingtonpartners"), ("Adams Street", "adamsstreetpartners"),
 ]
-# J.P. Morgan's Oracle careers site: keyword searches, Hong Kong internships only.
-JPM_QUERIES = ["Hong Kong Internship", "Hong Kong Summer Analyst", "Hong Kong Summer Associate", "Hong Kong Off-Cycle"]
+# Other public job-board APIs: (company, identifier). Hong Kong finance internships only.
+LEVER_SITES = []          # api.lever.co/v0/postings/<slug>
+ASHBY_ORGS = []           # api.ashbyhq.com/posting-api/job-board/<org>
+SMARTRECRUITERS = []      # api.smartrecruiters.com/v1/companies/<id>/postings
+# Oracle Recruiting Cloud sites: (company, host, site number, keyword searches). Hong Kong internships only.
+ORACLE_SITES = [
+    ("J.P. Morgan", "jpmc.fa.oraclecloud.com", "CX_1001",
+     ["Hong Kong Internship", "Hong Kong Summer Analyst", "Hong Kong Summer Associate", "Hong Kong Off-Cycle"]),
+    ("Schroders", "ekbq.fa.em2.oraclecloud.com", "CX_2", ["Hong Kong"]),
+]
 # Teamtailor career sites: (company, subdomain). MBA internships anywhere, or any Hong Kong internship.
 TEAMTAILOR_SITES = [("Coller Capital", "collercapital-1660725598")]
 AMAZON_QUERIES = ["MBA 2027", "2027 MBA internship", "Leadership Development Program 2027 intern", "MBA intern China"]
@@ -78,7 +128,7 @@ COMMUNITY_SECTIONS = {"PM": "Other", "STRATEGY": "Strategy", "PMM": "Other", "FI
 
 INTERNISH = re.compile(r"\bintern(s|ship|ships)?\b|summer associate|summer consultant|summer \d{4}|summer analyst|off-cycle", re.I)
 # Hong Kong feeds want finance roles only; skip pure tech, legal and HR internships.
-NON_FINANCE = re.compile(r"software|developer|\bengineer|infrastructure|legal|counsel|human resources|\bHR\b|"
+NON_FINANCE = re.compile(r"software|developer|\bengineer|infrastructure|\btech(nology)?\b|legal|counsel|human resources|\bHR\b|"
                          r"recruit|graphic|design|cyber|actuar|communications", re.I)
 MBAISH = re.compile(r"\bmba\b|leadership development|\bldp\b|summer associate|summer consultant", re.I)
 FULLTIME = re.compile(r"full[- ]?time|co-?op\b", re.I)
@@ -342,19 +392,23 @@ def source_amazon():
     return stubs
 
 
-def source_workday():
+def source_workday(sites=WORKDAY_SITES):
     stubs, seen = [], set()
-    for company, host, tenant, site, queries, *opts in WORKDAY_SITES:
+    for company, host, tenant, site, queries, *opts in sites:
         mba_only = opts[0] if opts else True
-        api = f"https://{host}.myworkdayjobs.com/wday/cxs/{tenant}/{site}"
+        if host.endswith("myworkdaysite.com"):
+            api, public = f"https://{host}/wday/cxs/{tenant}/{site}", f"https://{host}/recruiting/{tenant}/{site}"
+        else:
+            api, public = f"https://{host}.myworkdayjobs.com/wday/cxs/{tenant}/{site}", f"https://{host}.myworkdayjobs.com/{site}"
+        cap = 100 if mba_only else 60
         for q in queries:
             offset, total = 0, 1
-            while offset < min(total, 100):
+            while offset < min(total, cap):
                 page = http_json(f"{api}/jobs", {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": q})
                 total = page.get("total") or 0
                 for p in page.get("jobPostings", []):
                     title, path = p.get("title", ""), p.get("externalPath", "")
-                    link = f"https://{host}.myworkdayjobs.com/{site}{path}"
+                    link = f"{public}{path}"
                     rid = norm_url(link)
                     if rid in seen or not INTERNISH.search(title) or FULLTIME.search(title):
                         continue
@@ -391,10 +445,10 @@ def source_workday():
     return stubs
 
 
-def source_greenhouse():
+def source_greenhouse(boards=GREENHOUSE_BOARDS):
     """Hong Kong internships from firms that post on Greenhouse (e.g. Point72)."""
     stubs = []
-    for company, board in GREENHOUSE_BOARDS:
+    for company, board in boards:
         for j in http_json(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs").get("jobs", []):
             title, loc = j.get("title", "").strip(), j.get("location", {}).get("name", "")
             if not HONG_KONG.search(loc) or not INTERNISH.search(title) or FULLTIME.search(title) or NON_FINANCE.search(title):
@@ -414,40 +468,100 @@ def source_greenhouse():
     return stubs
 
 
-def source_jpm():
-    """J.P. Morgan posts on Oracle Recruiting Cloud, which has a public JSON API."""
-    base = "https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest"
-    stubs, seen = [], set()
-    for q in JPM_QUERIES:
-        url = (f"{base}/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;"
-               f"siteNumber=CX_1001,keyword=%22{urllib.parse.quote(q)}%22,limit=100")
-        for r in http_json(url)["items"][0].get("requisitionList", []):
-            title, loc = r.get("Title", ""), r.get("PrimaryLocation") or ""
-            if r["Id"] in seen or not HONG_KONG.search(loc + " " + title) or not INTERNISH.search(title) \
-                    or FULLTIME.search(title) or NON_FINANCE.search(title):
-                continue
-            seen.add(r["Id"])
-            link = f"https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/{r['Id']}"
+def hk_finance_intern(title, location):
+    """Shared filter for the Hong Kong buy-side feeds."""
+    return bool(HONG_KONG.search(location or "") and INTERNISH.search(title)
+                and not FULLTIME.search(title) and not NON_FINANCE.search(title))
 
-            def enrich(r=r, title=title, loc=loc, link=link):
-                d = http_json(f"{base}/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&"
-                              f"finder=ById;Id=%22{r['Id']}%22,siteNumber=CX_1001")["items"]
-                text = strip_html(d[0].get("ExternalDescriptionStr")) if d else ""
-                end = ((d[0].get("ExternalPostedEndDate") or "")[:10] or None) if d else None
-                return {
-                    "company": "J.P. Morgan", "role": title, "region": "Hong Kong", "location": loc,
-                    "deadline": pretty_date(end) if end else "Rolling", "deadlineDate": end,
-                    "posted": (r.get("PostedDate") or "")[:10] or None, "url": link,
-                    "visa": visa_from_text(text), "_text": text,
-                }
-            stubs.append({"id": norm_url(link), "url": link, "enrich": enrich})
+
+def hk_role(company, title, location, link, posted, text):
+    return {
+        "company": company, "role": title, "region": "Hong Kong", "location": location,
+        "deadline": "Rolling", "deadlineDate": None, "posted": posted, "url": link,
+        "visa": visa_from_text(text), "_text": text,
+    }
+
+
+def source_lever(sites=LEVER_SITES):
+    stubs = []
+    for company, slug in sites:
+        for j in http_json(f"https://api.lever.co/v0/postings/{slug}?mode=json"):
+            cats = j.get("categories") or {}
+            loc = " · ".join(cats.get("allLocations") or [cats.get("location") or ""])
+            if not hk_finance_intern(j.get("text", ""), loc):
+                continue
+            text = j.get("descriptionPlain", "") + " " + " ".join(strip_html(l.get("content", "")) for l in j.get("lists", []))
+            posted = datetime.fromtimestamp(j["createdAt"] / 1000, timezone.utc).date().isoformat() if j.get("createdAt") else None
+            role = hk_role(company, j["text"], loc, j["hostedUrl"], posted, text)
+            stubs.append({"id": f"lever:{slug}:{j['id']}", "url": j["hostedUrl"], "enrich": (lambda role=role: dict(role))})
     return stubs
 
 
-def source_teamtailor():
+def source_ashby(orgs=ASHBY_ORGS):
+    stubs = []
+    for company, org in orgs:
+        for j in http_json(f"https://api.ashbyhq.com/posting-api/job-board/{org}").get("jobs", []):
+            locs = [j.get("location") or ""] + [x.get("location", "") for x in j.get("secondaryLocations") or []]
+            loc = " · ".join(l for l in locs if l)
+            if not j.get("isListed", True) or not hk_finance_intern(j.get("title", ""), loc):
+                continue
+            role = hk_role(company, j["title"], loc, j["jobUrl"], (j.get("publishedAt") or "")[:10] or None,
+                           j.get("descriptionPlain") or strip_html(j.get("descriptionHtml")))
+            stubs.append({"id": f"ashby:{org}:{j['id']}", "url": j["jobUrl"], "enrich": (lambda role=role: dict(role))})
+    return stubs
+
+
+def source_smartrecruiters(companies=SMARTRECRUITERS):
+    stubs = []
+    for company, cid in companies:
+        page = http_json(f"https://api.smartrecruiters.com/v1/companies/{cid}/postings?limit=100&q=Hong%20Kong")
+        for j in page.get("content", []):
+            l = j.get("location") or {}
+            loc = ", ".join(x for x in (l.get("city"), l.get("region"), l.get("country")) if x)
+            if not hk_finance_intern(j.get("name", ""), loc + " " + (l.get("fullLocation") or "")):
+                continue
+            link = f"https://jobs.smartrecruiters.com/{cid}/{j['id']}"
+
+            def enrich(company=company, j=j, loc=loc, link=link):
+                d = http_json(j["ref"])
+                text = " ".join(strip_html(sec.get("text")) for sec in ((d.get("jobAd") or {}).get("sections") or {}).values())
+                return hk_role(company, j["name"], loc, link, (j.get("releasedDate") or "")[:10] or None, text)
+            stubs.append({"id": f"smartrecruiters:{cid}:{j['id']}", "url": link, "enrich": enrich})
+    return stubs
+
+
+def source_oracle(sites=ORACLE_SITES):
+    """Oracle Recruiting Cloud (J.P. Morgan, Schroders) has a public JSON API."""
+    stubs, seen = [], set()
+    for company, host, site, queries in sites:
+        base = f"https://{host}/hcmRestApi/resources/latest"
+        for q in queries:
+            url = (f"{base}/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;"
+                   f"siteNumber={site},keyword=%22{urllib.parse.quote(q)}%22,limit=100")
+            for r in http_json(url)["items"][0].get("requisitionList", []):
+                title, loc = r.get("Title", ""), r.get("PrimaryLocation") or ""
+                if r["Id"] in seen or not hk_finance_intern(title, loc + " " + title):
+                    continue
+                seen.add(r["Id"])
+                link = f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{r['Id']}"
+
+                def enrich(company=company, base=base, site=site, r=r, title=title, loc=loc, link=link):
+                    d = http_json(f"{base}/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&"
+                                  f"finder=ById;Id=%22{r['Id']}%22,siteNumber={site}")["items"]
+                    text = strip_html(d[0].get("ExternalDescriptionStr")) if d else ""
+                    end = ((d[0].get("ExternalPostedEndDate") or "")[:10] or None) if d else None
+                    role = hk_role(company, title, loc, link, (r.get("PostedDate") or "")[:10] or None, text)
+                    if end:
+                        role["deadlineDate"], role["deadline"] = end, pretty_date(end)
+                    return role
+                stubs.append({"id": norm_url(link), "url": link, "enrich": enrich})
+    return stubs
+
+
+def source_teamtailor(sites=TEAMTAILOR_SITES):
     """Teamtailor career sites publish an RSS feed of open jobs (e.g. Coller Capital)."""
     stubs = []
-    for company, sub in TEAMTAILOR_SITES:
+    for company, sub in sites:
         rss = http(f"https://{sub}.teamtailor.com/jobs.rss")
         for item in re.findall(r"<item>(.*?)</item>", rss, re.S):
             get = lambda tag: (re.search(rf"<{tag}>(.*?)</{tag}>", item, re.S) or [None, ""])[1].strip()
@@ -522,8 +636,17 @@ def source_community():
     return stubs
 
 
-SOURCES = [("Amazon Jobs", source_amazon), ("Workday", source_workday), ("Greenhouse", source_greenhouse),
-           ("J.P. Morgan", source_jpm), ("Teamtailor", source_teamtailor), ("Community list", source_community)]
+SOURCES = (
+    [("Amazon Jobs", source_amazon)]
+    + [(f"Workday: {w[0]} ({w[3]})", partial(source_workday, [w])) for w in WORKDAY_SITES]
+    + [(f"Greenhouse: {c} ({b})", partial(source_greenhouse, [(c, b)])) for c, b in GREENHOUSE_BOARDS]
+    + [(f"Lever: {c}", partial(source_lever, [(c, x)])) for c, x in LEVER_SITES]
+    + [(f"Ashby: {c}", partial(source_ashby, [(c, x)])) for c, x in ASHBY_ORGS]
+    + [(f"SmartRecruiters: {c}", partial(source_smartrecruiters, [(c, x)])) for c, x in SMARTRECRUITERS]
+    + [(f"Teamtailor: {c}", partial(source_teamtailor, [(c, x)])) for c, x in TEAMTAILOR_SITES]
+    + [(f"Oracle: {o[0]}", partial(source_oracle, [o])) for o in ORACLE_SITES]
+    + [("Community list", source_community)]
+)
 
 
 # ---------------------------------------------------------------- agent loop
@@ -566,12 +689,32 @@ def finish_role(role, ai, source):
     return role
 
 
+def per_board_source(role):
+    """Memory written before boards were split into separate sources used one name per platform."""
+    src = role.get("source")
+    if src == "Workday":
+        for w in WORKDAY_SITES:
+            if role["id"].startswith(f"{w[1]}.myworkdayjobs.com/{w[3]}/".lower()):
+                return f"Workday: {w[0]} ({w[3]})"
+    if src == "Greenhouse":
+        for c, b in GREENHOUSE_BOARDS:
+            if role["id"].startswith(f"greenhouse:{b}:"):
+                return f"Greenhouse: {c} ({b})"
+    if src == "Teamtailor":
+        for c, x in TEAMTAILOR_SITES:
+            if x in role.get("url", ""):
+                return f"Teamtailor: {c}"
+    return src
+
+
 def run():
     started = now_utc()
     today = date.today()
     mem = load_memory()
     first_run = not mem.get("roles")
     by_id = {r["id"]: r for r in mem.get("roles", []) if r.get("source") != "curated"}
+    for r in by_id.values():
+        r["source"] = per_board_source(r)
     ignored = mem.get("ignored", {})
     ai = Classifier()
     stats = {"new": 0, "closed": 0, "reopened": 0, "skipped_known": 0, "sources": {}}
@@ -579,7 +722,7 @@ def run():
     for name, fn in SOURCES:
         try:
             stubs = fn()
-        except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as e:
+        except Exception as e:
             log(f"[{name}] FAILED: {e}. Keeping its roles from memory unchanged.")
             stats["sources"][name] = f"error: {e.__class__.__name__}"
             continue
@@ -642,7 +785,8 @@ def run():
                 stats["closed"] += 1
                 log(f"  - CLOSED [{name}] {r['company']}: {r['role']}")
         stats["sources"][name] = f"{len(seen_ids)} listed, {added} new"
-        log(f"[{name}] {len(seen_ids)} listed, {added} new")
+        if seen_ids or added:  # ~70 boards; only mention the ones with something on them
+            log(f"[{name}] {len(seen_ids)} listed, {added} new")
 
     # Forget roles closed long ago and ignore-list entries not seen in a while.
     cutoff = iso(started - timedelta(days=CLOSED_KEEP_DAYS))

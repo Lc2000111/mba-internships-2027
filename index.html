@@ -124,6 +124,19 @@
   details.closed summary { cursor: pointer; color: var(--muted); font-size: 14px; }
   details.closed ul { font-size: 14px; color: var(--muted); }
   .loading { color: var(--muted); padding: 40px 0; text-align: center; }
+  #firms { margin-top: 40px; }
+  #firms h2 { font-size: 24px; margin: 0 0 6px; }
+  #firms h2 span { color: var(--pink); }
+  #firms p.sub { color: var(--muted); margin: 0 0 14px; font-size: 14.5px; max-width: 820px; }
+  .firm-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .firm-table th { text-align: left; color: var(--muted); font-weight: 600; border-bottom: 2px solid var(--line); padding: 8px 10px; }
+  .firm-table td { border-bottom: 1px solid var(--line); padding: 9px 10px; vertical-align: top; }
+  .firm-table tr:hover td { background: #fff5fa; }
+  .firm-table .firm-name { font-weight: 700; }
+  .pill { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); white-space: nowrap; }
+  .pill.on { background: #f0fdf4; color: var(--green); border-color: #bbf7d0; }
+  .pill.open { background: var(--pink); color: #fff; border-color: var(--pink); cursor: pointer; }
+  .firm-table a { font-weight: 600; white-space: nowrap; }
 
   footer { margin-top: 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 18px; }
   footer h3 { color: var(--text); font-size: 15px; }
@@ -182,13 +195,25 @@
   <div class="grid" id="grid"><div class="loading">Loading opportunities…</div></div>
   <details class="closed" id="closedBox" hidden><summary id="closedSummary"></summary><ul id="closedList"></ul></details>
 
+  <section id="firms" hidden>
+    <h2>Hong Kong <span>buy-side</span> firm directory</h2>
+    <p class="sub">Private equity, hedge funds, trading firms, asset managers and sovereign investors with a Hong Kong office. Many don't run public summer programs and hire interns through networking, school job boards or ad-hoc postings, so check their careers pages and reach out directly. "Live feed" means the agent checks that firm's job board every 6 hours.</p>
+    <div class="group" data-filter="firmcat" id="firmCats"></div>
+    <div style="overflow-x:auto; margin-top: 12px;">
+      <table class="firm-table">
+        <thead><tr><th>Firm</th><th>Type</th><th>Careers page</th><th>Agent</th><th>Open HK internships</th><th>Notes</th></tr></thead>
+        <tbody id="firmRows"></tbody>
+      </table>
+    </div>
+  </section>
+
   <footer>
     <h3>How to use this</h3>
     <ul>
       <li>Expected MBB first-year MBA deadlines fall in <b>November 2026</b>, and many schools set their own dates. Your school's career office (e.g., Yale SOM CDO) will have the exact dates for your program.</li>
       <li>For China postings, also check the employer's WeChat campus-recruiting (校园招聘) account. Many China MBA intern roles are posted there first.</li>
       <li>"Careers portal" cards mean no 2027 MBA posting was confirmed yet. Bookmark the page and check back.</li>
-      <li><b>Live feed</b> cards come from Amazon Jobs, company Workday sites, Greenhouse, Teamtailor and Oracle job boards (Point72, Schonfeld, ExodusPoint, Jump, IMC, Tower, Squarepoint, Flow Traders, Coller Capital, J.P. Morgan) and a community-maintained MBA internship list. The agent reads each new posting once to fill in deadline, visa language and a short note. When a posting disappears, it moves to "Recently closed."</li>
+      <li><b>Live feed</b> cards come from about 75 company job boards (Workday, Greenhouse, Teamtailor and Oracle), Amazon Jobs and a community-maintained MBA internship list. The Hong Kong buy-side firm directory shows which firms the agent tracks. The agent reads each new posting once to fill in the deadline, visa language and a short note. When a posting disappears, it moves to "Recently closed."</li>
     </ul>
     <h3>Research sources</h3>
     <ul>
@@ -269,7 +294,7 @@ function render() {
         <span class="tag region">${esc(r.region)}</span>
         <span class="tag">${TYPE_LABEL[r.type] || esc(r.type)}</span>
         <span class="tag level">${levelOf(r) === "MBA" ? "MBA level" : "Analyst level"}</span>
-        ${r.source !== "curated" ? `<span class="tag live">Live feed · ${esc(r.source)}</span>` : `<span class="tag">Curated</span>`}
+        ${r.source !== "curated" ? `<span class="tag live">Live feed · ${esc(r.source.split(":")[0])}</span>` : `<span class="tag">Curated</span>`}
       </div>
       <dl>
         <dt>Location</dt><dd>${esc(r.location)}</dd>
@@ -297,7 +322,46 @@ function renderMeta(data) {
   }
 }
 
-document.querySelectorAll(".group").forEach(g => {
+// ---- Hong Kong buy-side firm directory (firms.json, hand-maintained)
+let FIRMS = [];
+let firmCat = "all";
+function openCount(f) {
+  const keys = (f.match || [f.name]).map(k => k.toLowerCase());
+  return ROLES.filter(r => r.status === "open" && r.region === "Hong Kong" &&
+    keys.includes(r.company.toLowerCase())).length;
+}
+function renderFirms() {
+  if (!FIRMS.length) return;
+  document.getElementById("firms").hidden = false;
+  const cats = ["all", ...new Set(FIRMS.map(f => f.category))];
+  document.getElementById("firmCats").innerHTML = cats.map(c =>
+    `<button class="chip ${c === firmCat ? "on" : ""}" data-v="${esc(c)}">${c === "all" ? `All (${FIRMS.length})` : esc(c)}</button>`).join("");
+  const rows = FIRMS.filter(f => firmCat === "all" || f.category === firmCat)
+    .map(f => ({ ...f, open: openCount(f) }))
+    .sort((a, b) => b.open - a.open || a.name.localeCompare(b.name));
+  document.getElementById("firmRows").innerHTML = rows.map(f => `
+    <tr>
+      <td class="firm-name">${esc(f.name)}</td>
+      <td>${esc(f.category)}</td>
+      <td><a href="${esc(f.url)}" target="_blank" rel="noopener">Careers →</a></td>
+      <td>${f.feed ? '<span class="pill on">Live feed</span>' : '<span class="pill">Check manually</span>'}</td>
+      <td>${f.open ? `<span class="pill open" data-firm="${esc((f.match || [f.name])[0])}">${f.open} open</span>` : "—"}</td>
+      <td>${esc(f.note || "")}</td>
+    </tr>`).join("");
+}
+document.getElementById("firmCats").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  firmCat = b.dataset.v; renderFirms();
+});
+document.getElementById("firmRows").addEventListener("click", e => {
+  const b = e.target.closest(".pill.open"); if (!b) return;
+  state.region = "Hong Kong"; state.q = b.dataset.firm;
+  document.getElementById("q").value = b.dataset.firm;
+  document.querySelectorAll('[data-filter=region] .chip').forEach(c => c.classList.toggle("on", c.dataset.v === "Hong Kong"));
+  render(); document.querySelector(".controls").scrollIntoView({ behavior: "smooth" });
+});
+
+document.querySelectorAll(".group:not(#firmCats)").forEach(g => {
   g.addEventListener("click", e => {
     const b = e.target.closest(".chip");
     if (!b) return;
@@ -312,7 +376,13 @@ document.getElementById("newOnly").addEventListener("change", e => { state.newOn
 
 fetch("data.json", { cache: "no-store" })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(data => { ROLES = data.roles || []; renderMeta(data); render(); })
+  .then(data => {
+    ROLES = data.roles || []; renderMeta(data); render();
+    fetch("firms.json", { cache: "no-store" })            // the directory is optional; never break the main list
+      .then(r => r.ok ? r.json() : [])
+      .then(firms => { FIRMS = firms || []; renderFirms(); })
+      .catch(() => {});
+  })
   .catch(err => {
     document.getElementById("updated").textContent = "Couldn't load data.json";
     document.getElementById("grid").innerHTML = `<div class="empty">Couldn't load the latest data (${esc(err.message)}). Try refreshing.</div>`;
