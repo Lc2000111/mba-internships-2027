@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T05:34:43Z",
+ "updated_at": "2026-12-01T05:55:04Z",
  "created_at": "2026-10-16T18:20:59Z",
  "refresh_hours": 6,
  "roles": [
@@ -18,7 +18,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-10-16T18:20:59Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -36,7 +36,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-10-16T18:20:59Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -54,7 +54,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-10-16T18:20:59Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -72,7 +72,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-10-16T18:20:59Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -90,7 +90,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-10-16T18:20:59Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -108,7 +108,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-10-16T18:20:59Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -126,7 +126,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-10-16T18:20:59Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -144,7 +144,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-10-16T18:20:59Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -162,7 +162,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-10-16T18:20:59Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -180,7 +180,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-10-16T18:20:59Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -198,7 +198,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-10-16T18:20:59Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -216,7 +216,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-10-16T18:20:59Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -234,7 +234,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-10-16T18:20:59Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -254,7 +254,7 @@
    "source": "Community list",
    "id": "google.com/about/careers/applications/jobs/results/122745878459884230-mba-intern-2027",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -272,7 +272,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-10-16T18:20:59Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -289,10 +289,30 @@
    "note": "After a week-long induction, interns will work on live transactions and assume responsibilities of a full-time senior associate.",
    "level": "MBA",
    "source": "Teamtailor",
-   "first_seen": "2026-12-01T05:33:36Z",
+   "first_seen": "2026-12-01T05:54:10Z",
    "id": "collercapital-1660725598.teamtailor.com/jobs/8743765-investment-team-private-equity-mba-summer-internship-2027-hong-kong",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "Deutsche Bank / DWS",
+   "role": "2027 Summer Internship - Client Coverage (Xtrackers + Private Wealth Sales) - Hong Kong SAR",
+   "region": "Hong Kong",
+   "location": "Hong Kong, Intl Commerce Ctr",
+   "deadline": "Rolling",
+   "deadlineDate": null,
+   "posted": "2026-11-23",
+   "url": "https://db.wd3.myworkdayjobs.com/DBWebsite/job/Hong-Kong-Intl-Commerce-Ctr/XMLNAME-2027-Summer-Internship---Client-Coverage--Xtrackers---Private-Wealth-Sales----Hong-Kong-SAR_R0445556-1",
+   "visa": "hk",
+   "type": "AM",
+   "note": "",
+   "level": "Analyst",
+   "source": "Workday",
+   "first_seen": "2026-12-01T05:54:10Z",
+   "id": "db.wd3.myworkdayjobs.com/dbwebsite/job/hong-kong-intl-commerce-ctr/xmlname-2027-summer-internship---client-coverage--xtrackers---private-wealth-sales----hong-kong-sar_r0445556-1",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": true
   },
   {
@@ -311,7 +331,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-12-01T05:32:44Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": true
   },
   {
@@ -330,7 +350,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-12-01T05:32:44Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": true
   },
   {
@@ -349,7 +369,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-12-01T05:32:44Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": true
   },
   {
@@ -366,10 +386,10 @@
    "note": "Finance (8 weeks) The successful candidate will gain hands-on experience working with Finance professionals and will have the opportunity to contribute to meaningful projects while developing a solid foundation in corpor",
    "level": "Analyst",
    "source": "Workday",
-   "first_seen": "2026-12-01T05:32:44Z",
+   "first_seen": "2026-12-01T05:54:10Z",
    "id": "invesco.wd1.myworkdayjobs.com/ivz/job/hong-kong-hong-kong/xmlname-2027-summer-internship-program_r-16258-2",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": true
   },
   {
@@ -380,16 +400,275 @@
    "deadline": "Rolling",
    "deadlineDate": null,
    "posted": "2026-11-17",
-   "url": "https://boards.greenhouse.io/point72/jobs/8931689002",
+   "url": "https://boards.greenhouse.io/point72/jobs/8931689002?gh_jid=8931689002",
    "visa": "hk",
    "type": "AM",
    "note": "About the Investment Services Internship If you are interested in pursuing a career in the corporate functions of a leading global alternative investment firm, this 10-week summer internship will provide you with valuabl",
    "level": "Analyst",
    "source": "Greenhouse",
-   "first_seen": "2026-12-01T05:32:44Z",
-   "id": "boards.greenhouse.io/point72/jobs/8931689002",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:point72:8931689002",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "Citi",
+   "role": "Banking - Commercial Banking, Summer Analyst, Hong Kong – APAC, 2027",
+   "region": "Hong Kong",
+   "location": "Kowloon  Hong Kong",
+   "deadline": "Rolling",
+   "deadlineDate": null,
+   "posted": "2026-08-12",
+   "url": "https://citi.wd5.myworkdayjobs.com/2/job/Kowloon--Hong-Kong/Banking---Commercial-Banking--Summer-Analyst--Hong-Kong---APAC--2027_26985455",
+   "visa": "hk",
+   "type": "Finance",
+   "note": "Summer Analysts will be part of a 10-week program will be assigned in Citi&#39;s key businesses or functions allowing them to work on project for an in-depth and immersive experience.",
+   "level": "Analyst",
+   "source": "Workday",
+   "first_seen": "2026-12-01T05:54:10Z",
+   "id": "citi.wd5.myworkdayjobs.com/2/job/kowloon--hong-kong/banking---commercial-banking--summer-analyst--hong-kong---apac--2027_26985455",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "Citi",
+   "role": "Wealth - Citigold, Summer Analyst, Hong Kong, 2027",
+   "region": "Hong Kong",
+   "location": "Hong Kong  Hong Kong",
+   "deadline": "Rolling",
+   "deadlineDate": null,
+   "posted": "2026-08-24",
+   "url": "https://citi.wd5.myworkdayjobs.com/2/job/Hong-Kong--Hong-Kong/Wealth---Citigold--Summer-Analyst--Hong-Kong--2027_26988474",
+   "visa": "hk",
+   "type": "Finance",
+   "note": "The 10-week Summer program normally starts with intensive training that will provide essential skills knowledge as well as a comprehensive orientation to Citi’s culture.",
+   "level": "Analyst",
+   "source": "Workday",
+   "first_seen": "2026-12-01T05:54:10Z",
+   "id": "citi.wd5.myworkdayjobs.com/2/job/hong-kong--hong-kong/wealth---citigold--summer-analyst--hong-kong--2027_26988474",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "Citi",
+   "role": "Wealth - Private Bank, Summer Analyst, Hong Kong, 2027",
+   "region": "Hong Kong",
+   "location": "Hong Kong  Hong Kong",
+   "deadline": "Rolling",
+   "deadlineDate": null,
+   "posted": "2026-08-24",
+   "url": "https://citi.wd5.myworkdayjobs.com/2/job/Hong-Kong--Hong-Kong/Wealth---Private-Bank--Summer-Analyst--Hong-Kong--2027_26988478",
+   "visa": "hk",
+   "type": "Finance",
+   "note": "The 10-week Summer program normally starts with intensive training that will provide essential skills knowledge as well as a comprehensive orientation to Citi&#39;s culture.",
+   "level": "Analyst",
+   "source": "Workday",
+   "first_seen": "2026-12-01T05:54:10Z",
+   "id": "citi.wd5.myworkdayjobs.com/2/job/hong-kong--hong-kong/wealth---private-bank--summer-analyst--hong-kong--2027_26988478",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "ExodusPoint",
+   "role": "Quantitative Internship – Hong Kong",
+   "region": "Hong Kong",
+   "location": "Hong Kong",
+   "deadline": "Rolling",
+   "deadlineDate": null,
+   "posted": "2026-11-18",
+   "url": "https://job-boards.greenhouse.io/exoduspoint/jobs/8943351002",
+   "visa": "hk",
+   "type": "Finance",
+   "note": "Duration will be 3 - 6 months in our Hong Kong office Part-time candidates can be considered who can commit to at least 4 days a week.",
+   "level": "Analyst",
+   "source": "Greenhouse",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:exoduspoint:8943351002",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "ExodusPoint",
+   "role": "Rates Internship – Hong Kong",
+   "region": "Hong Kong",
+   "location": "Hong Kong",
+   "deadline": "Rolling",
+   "deadlineDate": null,
+   "posted": "2026-11-11",
+   "url": "https://job-boards.greenhouse.io/exoduspoint/jobs/8938482002",
+   "visa": "hk",
+   "type": "Finance",
+   "note": "",
+   "level": "Analyst",
+   "source": "Greenhouse",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:exoduspoint:8938482002",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "Flow Traders",
+   "role": "Trading Intern",
+   "region": "Hong Kong",
+   "location": "Hong Kong",
+   "deadline": "Rolling",
+   "deadlineDate": null,
+   "posted": "2026-09-30",
+   "url": "https://job-boards.greenhouse.io/flowtraders/jobs/8102618",
+   "visa": "hk",
+   "type": "Finance",
+   "note": "What You Will Do Learn directly from industry leaders on the APAC Trading floor Participate in educational courses and trading simulations Design trading strategies through project-based work using quantitative modelling",
+   "level": "Analyst",
+   "source": "Greenhouse",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:flowtraders:8102618",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "Goldman Sachs",
+   "role": "2027 Hong Kong Summer Analyst & Associate programs (all divisions)",
+   "region": "Hong Kong",
+   "type": "Finance",
+   "level": "Analyst",
+   "location": "Hong Kong",
+   "deadline": "Careers portal",
+   "deadlineDate": null,
+   "visa": "hk",
+   "note": "Goldman doesn't offer a feed the agent can read. Search 'Hong Kong' on its portal for live Summer Analyst (undergrad/master's) and Summer Associate (MBA) roles across banking, markets, research and asset management.",
+   "url": "https://higher.gs.com/results?search=Hong%20Kong",
+   "id": "higher.gs.com/results#goldman-sachs",
+   "source": "curated",
+   "status": "open",
+   "first_seen": "2026-12-01T05:54:10Z",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "IMC Trading",
+   "role": "Quantitative Research Intern 2027",
+   "region": "Hong Kong",
+   "location": "Hong Kong, Hong Kong",
+   "deadline": "Rolling",
+   "deadlineDate": null,
+   "posted": "2026-11-30",
+   "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4941208101",
+   "visa": "hk",
+   "type": "Finance",
+   "note": "",
+   "level": "Analyst",
+   "source": "Greenhouse",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:imc:4941208101",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "IMC Trading",
+   "role": "Quantitative Trader Intern 2027",
+   "region": "Hong Kong",
+   "location": "Hong Kong, Hong Kong",
+   "deadline": "Rolling",
+   "deadlineDate": null,
+   "posted": "2026-11-30",
+   "url": "https://job-boards.eu.greenhouse.io/imc/jobs/4941205101",
+   "visa": "hk",
+   "type": "Finance",
+   "note": "Our 10-week trading internship is your chance to experience life as a trader at IMC.",
+   "level": "Analyst",
+   "source": "Greenhouse",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:imc:4941205101",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "Jump Trading",
+   "role": "Campus AI/ML Researcher (Intern)",
+   "region": "Hong Kong",
+   "location": "Hong Kong; Shanghai; Singapore",
+   "deadline": "Rolling",
+   "deadlineDate": null,
+   "posted": "2026-08-28",
+   "url": "https://www.jumptrading.com/hr/job?gh_jid=8027938",
+   "visa": "hk",
+   "type": "Finance",
+   "note": "",
+   "level": "Analyst",
+   "source": "Greenhouse",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:jumptrading:8027938",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "Jump Trading",
+   "role": "Campus Quantitative Researcher (Intern)",
+   "region": "Hong Kong",
+   "location": "Hong Kong; Shanghai",
+   "deadline": "Rolling",
+   "deadlineDate": null,
+   "posted": "2026-08-28",
+   "url": "https://www.jumptrading.com/hr/job?gh_jid=8027900",
+   "visa": "hk",
+   "type": "Finance",
+   "note": "Our 10-week internship program begins with a training program focused on enhancing your knowledge of trading, programming, and quant research.",
+   "level": "Analyst",
+   "source": "Greenhouse",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:jumptrading:8027900",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "Jump Trading",
+   "role": "Campus Quantitative Researcher (Off-Cycle - Winter/Spring 2027 Intern)",
+   "region": "Hong Kong",
+   "location": "Hong Kong; Shanghai",
+   "deadline": "Rolling",
+   "deadlineDate": null,
+   "posted": "2026-08-28",
+   "url": "https://www.jumptrading.com/hr/job?gh_jid=8027898",
+   "visa": "hk",
+   "type": "Finance",
+   "note": "",
+   "level": "Analyst",
+   "source": "Greenhouse",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:jumptrading:8027898",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "Jump Trading",
+   "role": "Campus Quantitative Trader (Intern)",
+   "region": "Hong Kong",
+   "location": "Hong Kong; Shanghai",
+   "deadline": "Rolling",
+   "deadlineDate": null,
+   "posted": "2026-08-28",
+   "url": "https://www.jumptrading.com/hr/job?gh_jid=8027922",
+   "visa": "hk",
+   "type": "Finance",
+   "note": "------------------------------- About the Role: The quant trading internship is an intensive 10-week program focused on enhancing your trading aptitude and understanding of financial markets, as well as helping you exper",
+   "level": "Analyst",
+   "source": "Greenhouse",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:jumptrading:8027922",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": true
   },
   {
@@ -400,16 +679,16 @@
    "deadline": "Rolling",
    "deadlineDate": null,
    "posted": "2026-11-17",
-   "url": "https://boards.greenhouse.io/point72/jobs/8899753002",
+   "url": "https://boards.greenhouse.io/point72/jobs/8899753002?gh_jid=8899753002",
    "visa": "hk",
-   "type": "AM",
+   "type": "Finance",
    "note": "During the 10-week program based in our Singapore office, you will gain exposure to: Combining sector expertise, alternative data, and AI methods to support discretionary investing.",
    "level": "Analyst",
    "source": "Greenhouse",
-   "first_seen": "2026-12-01T05:32:44Z",
-   "id": "boards.greenhouse.io/point72/jobs/8899753002",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:point72:8899753002",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": true
   },
   {
@@ -420,16 +699,16 @@
    "deadline": "Rolling",
    "deadlineDate": null,
    "posted": "2026-11-19",
-   "url": "https://boards.greenhouse.io/point72/jobs/8932943002",
+   "url": "https://boards.greenhouse.io/point72/jobs/8932943002?gh_jid=8932943002",
    "visa": "hk",
-   "type": "AM",
+   "type": "Finance",
    "note": "ABOUT THE ASIA TRADING INTERNSHIP This 12-week summer internship will provide you with valuable experience at a complex global firm.",
    "level": "Analyst",
    "source": "Greenhouse",
-   "first_seen": "2026-12-01T05:32:44Z",
-   "id": "boards.greenhouse.io/point72/jobs/8932943002",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:point72:8932943002",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": true
   },
   {
@@ -440,16 +719,16 @@
    "deadline": "Rolling",
    "deadlineDate": null,
    "posted": "2026-11-17",
-   "url": "https://boards.greenhouse.io/point72/jobs/8878966002",
+   "url": "https://boards.greenhouse.io/point72/jobs/8878966002?gh_jid=8878966002",
    "visa": "hk",
-   "type": "AM",
+   "type": "Finance",
    "note": "About the Corporate Access Internship If you are interested in pursuing a career in corporate access, this 10-week summer internship will provide you a valuable experience at a complex global firm.",
    "level": "Analyst",
    "source": "Greenhouse",
-   "first_seen": "2026-12-01T05:32:44Z",
-   "id": "boards.greenhouse.io/point72/jobs/8878966002",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:point72:8878966002",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": true
   },
   {
@@ -460,16 +739,16 @@
    "deadline": "Rolling",
    "deadlineDate": null,
    "posted": "2026-11-09",
-   "url": "https://boards.greenhouse.io/point72/jobs/8899750002",
+   "url": "https://boards.greenhouse.io/point72/jobs/8899750002?gh_jid=8899750002",
    "visa": "hk",
-   "type": "AM",
+   "type": "Finance",
    "note": "About the Fundamental Equities Support Internship This 12-week summer internship will provide you with valuable experience at a complex global firm.",
    "level": "Analyst",
    "source": "Greenhouse",
-   "first_seen": "2026-12-01T05:32:44Z",
-   "id": "boards.greenhouse.io/point72/jobs/8899750002",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:point72:8899750002",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": true
   },
   {
@@ -480,23 +759,103 @@
    "deadline": "Rolling",
    "deadlineDate": null,
    "posted": "2026-11-09",
-   "url": "https://boards.greenhouse.io/point72/jobs/7297657002",
+   "url": "https://boards.greenhouse.io/point72/jobs/7297657002?gh_jid=7297657002",
    "visa": "hk",
-   "type": "AM",
+   "type": "Finance",
    "note": "Job Responsibilities Pre-process (validate, clean, normalize, reduce dimension) very large data sets for model estimation and event studies Identify features and relationships useful for the predictive modeling of market",
    "level": "Analyst",
    "source": "Greenhouse",
-   "first_seen": "2026-12-01T05:32:44Z",
-   "id": "boards.greenhouse.io/point72/jobs/7297657002",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:point72:7297657002",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "Schonfeld",
+   "role": "2027 Equity Middle Office Intern",
+   "region": "Hong Kong",
+   "location": "Hong Kong, Hong Kong",
+   "deadline": "Rolling",
+   "deadlineDate": null,
+   "posted": "2026-11-24",
+   "url": "https://job-boards.greenhouse.io/schonfeld/jobs/8346895",
+   "visa": "hk",
+   "type": "Finance",
+   "note": "You’ll spend ten weeks within our team where you will work directly with Operations senior management and across peer groups in all areas, while being immersed in the culture and atmosphere of Schonfeld, working alongsid",
+   "level": "Analyst",
+   "source": "Greenhouse",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:schonfeld:8346895",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "Schonfeld",
+   "role": "2027 Index Rebalancing Quantitative Research Intern",
+   "region": "Hong Kong",
+   "location": "Hong Kong, Hong Kong",
+   "deadline": "Rolling",
+   "deadlineDate": null,
+   "posted": "2026-10-22",
+   "url": "https://job-boards.greenhouse.io/schonfeld/jobs/8311597",
+   "visa": "hk",
+   "type": "Finance",
+   "note": "",
+   "level": "Analyst",
+   "source": "Greenhouse",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:schonfeld:8311597",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "Schonfeld",
+   "role": "2027 Systematic COO Intern",
+   "region": "Hong Kong",
+   "location": "Hong Kong, Hong Kong",
+   "deadline": "Rolling",
+   "deadlineDate": null,
+   "posted": "2026-11-11",
+   "url": "https://job-boards.greenhouse.io/schonfeld/jobs/8244307",
+   "visa": "hk",
+   "type": "Finance",
+   "note": "Proficient in Python (Pandas, FastAPI/Flask, OOP) and SQL (query optimization, data modelling) - able to deliver rapid ad-hoc analyses and scale them into production-ready tools within the broader tech stack AI/LLM tool ",
+   "level": "Analyst",
+   "source": "Greenhouse",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:schonfeld:8244307",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "Squarepoint Capital",
+   "role": "Intern Quant Researcher",
+   "region": "Hong Kong",
+   "location": "London, Paris, New York, Singapore, Hong Kong",
+   "deadline": "Rolling",
+   "deadlineDate": null,
+   "posted": "2026-10-28",
+   "url": "https://www.squarepoint-capital.com/open-opportunities?id=243853&gh_jid=243853",
+   "visa": "hk",
+   "type": "Finance",
+   "note": "The minimum base salary for this role is $150,000 if located in New York.",
+   "level": "Analyst",
+   "source": "Greenhouse",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:squarepointcapital:243853",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": true
   },
   {
    "company": "Susquehanna (SIG)",
    "role": "Equity Analyst Internship: Summer 2027",
    "region": "Hong Kong",
-   "type": "AM",
+   "type": "Finance",
    "level": "Analyst",
    "location": "Hong Kong",
    "deadline": "Check posting",
@@ -508,7 +867,47 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-12-01T05:32:44Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "Tower Research Capital",
+   "role": "Quantitative Researcher Intern, Bachelor's or Master's",
+   "region": "Hong Kong",
+   "location": "Singapore, Hong Kong, Shanghai, Sydney",
+   "deadline": "Rolling",
+   "deadlineDate": null,
+   "posted": "2026-09-14",
+   "url": "https://www.tower-research.com/open-positions/?gh_jid=8168750",
+   "visa": "hk",
+   "type": "Finance",
+   "note": "",
+   "level": "Analyst",
+   "source": "Greenhouse",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:towerresearchcapital:8168750",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": true
+  },
+  {
+   "company": "Tower Research Capital",
+   "role": "Quantitative Researcher Intern, PhD or Postdoc",
+   "region": "Hong Kong",
+   "location": "Singapore, Hong Kong, Shanghai, Sydney",
+   "deadline": "Rolling",
+   "deadlineDate": null,
+   "posted": "2026-09-14",
+   "url": "https://www.tower-research.com/open-positions/?gh_jid=8168634",
+   "visa": "hk",
+   "type": "Finance",
+   "note": "",
+   "level": "Analyst",
+   "source": "Greenhouse",
+   "first_seen": "2026-12-01T05:55:04Z",
+   "id": "greenhouse:towerresearchcapital:8168634",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": true
   },
   {
@@ -528,7 +927,27 @@
    "source": "Community list",
    "id": "google.com/about/careers/applications/jobs/results/112188710065185478-mba-intern-2027",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": false
+  },
+  {
+   "company": "Bose",
+   "role": "Corporate Development & Ventures - MBA Intern (Summer 2027)",
+   "region": "US",
+   "location": "Framingham, MA",
+   "deadline": "Not yet posted",
+   "deadlineDate": null,
+   "posted": null,
+   "url": "https://careers.bose.com/us/en",
+   "visa": "ask",
+   "type": "AM",
+   "level": "MBA",
+   "note": "Prior cycle: Corp Dev & Ventures MBA Intern (1st-yr of 2-yr MBA, 3-5 yrs IB/VC/PE; $30-$45/hr), posted fall 2025, removed Dec 2025. No 2027 posting yet.",
+   "first_seen": "2026-10-16T18:20:59Z",
+   "source": "Community list",
+   "id": "careers.bose.com/us/en",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -548,7 +967,7 @@
    "first_seen": "2026-12-01T05:33:36Z",
    "id": "collercapital-1660725598.teamtailor.com/jobs/8547332-investment-team-private-equity-mba-summer-internship-2027-new-york",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": true
   },
   {
@@ -568,7 +987,7 @@
    "source": "Community list",
    "id": "hp.wd5.myworkdayjobs.com/externalcareersite/job/spring-texas-united-states-of-america/quality-engineering-intern_uni4756-1",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -588,7 +1007,7 @@
    "source": "Community list",
    "id": "boards.greenhouse.io/robinhood/jobs/8198187",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -606,7 +1025,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-10-16T18:20:59Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -624,7 +1043,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-10-16T18:20:59Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -644,7 +1063,7 @@
    "source": "Community list",
    "id": "jpmc.fa.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/210766078",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -664,7 +1083,7 @@
    "source": "Community list",
    "id": "jpmc.fa.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/210767069",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -682,7 +1101,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-10-16T18:20:59Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -700,7 +1119,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-10-16T18:20:59Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -719,7 +1138,7 @@
    "first_seen": "2026-11-25T21:47:24Z",
    "id": "mmc.wd1.myworkdayjobs.com/mmc/job/new-york---1166/summer-associate--finance-leadership-development-program--fldp---new-york--2027_r_374184",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": true
   },
   {
@@ -738,7 +1157,7 @@
    "first_seen": "2026-10-16T18:20:59Z",
    "id": "mmc.wd1.myworkdayjobs.com/mmc/job/los-angeles---west-5th/career-consulting-summer-associate--mba-or-master-s-track----los-angeles---mba-program-2027_r_365103-1",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -757,7 +1176,7 @@
    "first_seen": "2026-11-20T20:28:55Z",
    "id": "mmc.wd1.myworkdayjobs.com/mmc/job/boston---high-st/workforce-and-rewards-summer-associate--mba-or-masters-track---boston--mba-program-2027_r_373574",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -776,7 +1195,7 @@
    "first_seen": "2026-11-13T19:49:36Z",
    "id": "mmc.wd1.myworkdayjobs.com/mmc/job/new-york---1166/workforce-and-rewards-summer-associate--mba-or-masters-track---new-york--mba-program-2027_r_372752",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -794,7 +1213,7 @@
    "source": "curated",
    "status": "open",
    "first_seen": "2026-10-16T18:20:59Z",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -813,7 +1232,27 @@
    "first_seen": "2026-10-16T18:20:59Z",
    "id": "mmc.wd1.myworkdayjobs.com/mmc/job/new-york---1166/oliver-wyman---2027-mba-summer-associate---health---life-sciences_r_363378",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
+   "new": false
+  },
+  {
+   "company": "Microsoft",
+   "role": "Treasury Finance Manager: MBA Internship Opportunities, Summer 2027",
+   "region": "US",
+   "location": "Redmond, WA",
+   "deadline": "Open now",
+   "deadlineDate": null,
+   "posted": "2026-09-21",
+   "url": "https://apply.careers.microsoft.com/careers/job/1970393556999320",
+   "visa": "ask",
+   "type": "Finance",
+   "level": "MBA",
+   "note": "Pay: $5,190–$10,250/mo (SF Bay Area/NYC: $6,810–$11,330/mo). Full-time MBA students with 1+ term left after internship; 3+ yrs finance exp; 12 wks on Treasury team, Summer 2027. Job 200055974.",
+   "first_seen": "2026-10-16T18:20:59Z",
+   "source": "Community list",
+   "id": "apply.careers.microsoft.com/careers/job/1970393556999320",
+   "status": "open",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -833,7 +1272,7 @@
    "source": "Community list",
    "id": "amazon.jobs/en/jobs/10491935/2027-amazon-leadership-accelerator-ala-product-manager-internship",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -852,7 +1291,7 @@
    "first_seen": "2026-10-16T18:20:59Z",
    "id": "amazon.jobs/en/jobs/10492198/2027-mba-finance-leadership-development-program-fldp-internship",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -871,7 +1310,7 @@
    "first_seen": "2026-10-16T18:20:59Z",
    "id": "amazon.jobs/en/jobs/10491603/2027-mba-leadership-development-program-mldp-intern",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -890,7 +1329,7 @@
    "first_seen": "2026-10-16T18:20:59Z",
    "id": "amazon.jobs/en/jobs/10491574/summer-2027-aws-human-resources-leadership-development-program-internship-aws",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -909,7 +1348,7 @@
    "first_seen": "2026-10-16T18:20:59Z",
    "id": "amgen.wd1.myworkdayjobs.com/careers/job/united-states---remote/mba-intern---commercial-leadership-program--summer-2027-_r-254479",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -928,7 +1367,7 @@
    "first_seen": "2026-10-16T18:20:59Z",
    "id": "amgen.wd1.myworkdayjobs.com/careers/job/united-states---remote/mba-intern---finance---strategy-leadership-development-program--summer-2027-_r-254491",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -948,7 +1387,7 @@
    "source": "Community list",
    "id": "careers.ibm.com/careers/jobdetail",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -967,7 +1406,7 @@
    "first_seen": "2026-10-16T18:20:59Z",
    "id": "jj.wd5.myworkdayjobs.com/jj/job/titusville-new-jersey-united-states-of-america/xmlname-2027-innovative-medicine-commercial-leadership-development-program--cldp---summer-internship_r-096662",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -986,7 +1425,7 @@
    "first_seen": "2026-10-16T18:20:59Z",
    "id": "jj.wd5.myworkdayjobs.com/jj/job/raritan-new-jersey-united-states-of-america/mldp-internship_r-095504",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1005,7 +1444,7 @@
    "first_seen": "2026-10-16T18:20:59Z",
    "id": "adobe.wd5.myworkdayjobs.com/external_experienced/job/san-jose/xmlname-2027-mba-intern---product-manager_r172261",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1024,7 +1463,7 @@
    "first_seen": "2026-10-16T18:20:59Z",
    "id": "adobe.wd5.myworkdayjobs.com/external_experienced/job/san-jose/xmlname-2027-mba-intern---product-marketing-manager_r172262",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1044,7 +1483,7 @@
    "source": "Community list",
    "id": "amazon.jobs/en/jobs/10509639/product-manager-technical-pmt-intern-summer-2027",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1064,7 +1503,7 @@
    "source": "Community list",
    "id": "jobs.apple.com/en-us/details/200676091/mba-internships",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1084,7 +1523,7 @@
    "source": "Community list",
    "id": "atlassian.com/company/careers/details/26845",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1104,7 +1543,7 @@
    "source": "Community list",
    "id": "atlassian.com/company/careers/details/27434",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1124,7 +1563,7 @@
    "source": "Community list",
    "id": "blueorigin.wd5.myworkdayjobs.com/blueorigin/job/greater-seattle-area/summer-2027-finance-intern---graduate_r71500",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1144,7 +1583,7 @@
    "source": "Community list",
    "id": "blueorigin.wd5.myworkdayjobs.com/blueorigin/job/kent-wa/summer-2027-terawave-product-management-internship---mba_r74200",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1164,7 +1603,7 @@
    "source": "Community list",
    "id": "c3.ai/job-description/8860563002",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1184,7 +1623,7 @@
    "source": "Community list",
    "id": "capitalone.wd12.myworkdayjobs.com/capital_one/job/mclean-va/mba-product-intern---summer-2027_r244815-1",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1204,7 +1643,7 @@
    "source": "Community list",
    "id": "crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/usa---sunnyvale-ca/mba-product-manager-intern_r30957",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1224,7 +1663,7 @@
    "source": "Community list",
    "id": "enterpriseplatform.dell.com/hcmui/candidateexperience/en/sites/careers/job/302216",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1244,7 +1683,7 @@
    "source": "Community list",
    "id": "dropbox.jobs",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1264,7 +1703,7 @@
    "source": "Community list",
    "id": "jobs.lever.co/duetti/cbc1ad6f-ec3d-42d8-8a53-9cd2712787b2",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1284,7 +1723,7 @@
    "source": "Community list",
    "id": "careers.duolingo.com/jobs/8888045002",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1304,7 +1743,7 @@
    "source": "Community list",
    "id": "epicgames.com/careers/jobs/6218206004",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1324,7 +1763,7 @@
    "source": "Community list",
    "id": "epicgames.com/careers/jobs/6161289004",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1344,7 +1783,7 @@
    "source": "Community list",
    "id": "careers.expediagroup.com/emerging-talent-and-careers",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1364,7 +1803,7 @@
    "source": "Community list",
    "id": "careers.formlabs.com/job/8385574/apply",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1383,7 +1822,7 @@
    "first_seen": "2026-10-16T18:20:59Z",
    "id": "generalmotors.wd5.myworkdayjobs.com/careers_gm/job/sunnyvale-california-united-states-of-america/xmlname-2027-intern---product-management--vehicle-autonomy--ms-or-mba-_jr-202622449",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1402,7 +1841,7 @@
    "first_seen": "2026-11-16T22:14:32Z",
    "id": "generalmotors.wd5.myworkdayjobs.com/careers_gm/job/detroit-michigan-united-states-of-america/xmlname-2027-summer-finance-treasury-mba-intern_jr-202621977",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1421,7 +1860,7 @@
    "first_seen": "2026-10-16T18:20:59Z",
    "id": "generalmotors.wd5.myworkdayjobs.com/careers_gm/job/warren-michigan-united-states-of-america/xmlname-2027-summer-intern---digital-product--product-management--mba-_jr-202620538",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1441,7 +1880,7 @@
    "source": "Community list",
    "id": "job-boards.greenhouse.io/gofundme/jobs/8304644",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1461,7 +1900,7 @@
    "source": "Community list",
    "id": "job-boards.greenhouse.io/gusto",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1481,7 +1920,7 @@
    "source": "Community list",
    "id": "hp.wd5.myworkdayjobs.com/externalcareersite/job/corvallis-oregon-united-states-of-america/imaging-and-print-business-internship_3168144",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1501,7 +1940,7 @@
    "source": "Community list",
    "id": "hp.wd5.myworkdayjobs.com/externalcareersite/job/vancouver-washington-united-states-of-america/pss-life-cycle-marketing-intern_uni4602-1",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1521,7 +1960,7 @@
    "source": "Community list",
    "id": "ibqbjb.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/honeywell/job/159658",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1541,7 +1980,7 @@
    "source": "Community list",
    "id": "jobs.intuit.com/job/mountain-view/summer-2027-mba-marketing-intern-out-market-investment-diagnostic-nttf/27595/101999313376",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1561,7 +2000,7 @@
    "source": "Community list",
    "id": "jobs.intuit.com/job/mountain-view/summer-2027-mba-product-marketing-intern-fintech-lending/27595/101313096000",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1581,7 +2020,7 @@
    "source": "Community list",
    "id": "jobs.intuit.com/job/mountain-view/summer-2027-mba-product-marketing-intern-mid-market/27595/101313096032",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1601,7 +2040,7 @@
    "source": "Community list",
    "id": "jobs.intuit.com/job/mountain-view/summer-2027-mba-product-marketing-intern-payments/27595/101313094448",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1621,7 +2060,7 @@
    "source": "Community list",
    "id": "jobs.intuit.com/job/mountain-view/summer-2027-mba-strategic-finance-intern-consumer-group/27595/101319962560",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1641,7 +2080,7 @@
    "source": "Community list",
    "id": "jobs.intuit.com/job/mountain-view/summer-2027-mba-strategic-finance-intern-corporate-fp-and-a/27595/101575696896",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1661,7 +2100,7 @@
    "source": "Community list",
    "id": "jobs.intuit.com/job/mountain-view/summer-2027-mba-strategic-finance-intern-gbsg/27595/101319962576",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1681,7 +2120,7 @@
    "source": "Community list",
    "id": "jobs.intuit.com/job/mountain-view/summer-2027-mba-strategic-finance-intern-tech-eco/27595/101319962624",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1701,7 +2140,7 @@
    "source": "Community list",
    "id": "jobs.intuit.com/job/mountain-view/summer-2027-product-manager-intern/27595/100620927632",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1721,7 +2160,7 @@
    "source": "Community list",
    "id": "jobs.intuit.com/job/san-diego/summer-2027-strategic-mba-finance-intern-consumer-group/27595/101319962544",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1740,7 +2179,7 @@
    "first_seen": "2026-10-16T18:20:59Z",
    "id": "jj.wd5.myworkdayjobs.com/jj/job/raritan-new-jersey-united-states-of-america/global-market-access-summer-associate_r-101873",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1760,7 +2199,7 @@
    "source": "Community list",
    "id": "lyft.com/careers/early-talent",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1780,7 +2219,7 @@
    "source": "Community list",
    "id": "metacareers.com/careerprograms/students",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1800,7 +2239,7 @@
    "source": "Community list",
    "id": "micron.wd1.myworkdayjobs.com/external/job/san-jose-ca/intern---cdbu-marketing_jr109697",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1820,7 +2259,7 @@
    "source": "Community list",
    "id": "apply.careers.microsoft.com/careers/job/1970393556999301",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1840,7 +2279,7 @@
    "source": "Community list",
    "id": "careers.microsoft.com/v2/global/en/universityinternship",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1860,27 +2299,7 @@
    "source": "Community list",
    "id": "apply.careers.microsoft.com/careers/job/1970393556962236",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
-   "new": false
-  },
-  {
-   "company": "Microsoft",
-   "role": "Treasury Finance Manager: MBA Internship Opportunities, Summer 2027",
-   "region": "US",
-   "location": "Redmond, WA",
-   "deadline": "Open now",
-   "deadlineDate": null,
-   "posted": "2026-09-21",
-   "url": "https://apply.careers.microsoft.com/careers/job/1970393556999320",
-   "visa": "ask",
-   "type": "Other",
-   "level": "MBA",
-   "note": "Pay: $5,190–$10,250/mo (SF Bay Area/NYC: $6,810–$11,330/mo). Full-time MBA students with 1+ term left after internship; 3+ yrs finance exp; 12 wks on Treasury team, Summer 2027. Job 200055974.",
-   "first_seen": "2026-10-16T18:20:59Z",
-   "source": "Community list",
-   "id": "apply.careers.microsoft.com/careers/job/1970393556999320",
-   "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1900,7 +2319,7 @@
    "source": "Community list",
    "id": "nvidia.wd5.myworkdayjobs.com/nvidiaexternalcareersite/job/us-ca-santa-clara/product-management-mba-intern--data-center-gpu---summer-2027_jr2025670-1",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1920,7 +2339,7 @@
    "source": "Community list",
    "id": "nvidia.wd5.myworkdayjobs.com/nvidiaexternalcareersite/job/us-ca-santa-clara/product-management-mba-intern--gaming--content-creation--and-pc-ai---summer-2027_jr2026962",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1940,7 +2359,7 @@
    "source": "Community list",
    "id": "nvidia.wd5.myworkdayjobs.com/nvidiaexternalcareersite/job/us-ca-santa-clara/product-management-mba-intern--laptop---summer-2027_jr2025905",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1960,7 +2379,7 @@
    "source": "Community list",
    "id": "nvidia.wd5.myworkdayjobs.com/nvidiaexternalcareersite/job/us-ca-santa-clara/product-management-space-compute-mba-intern---summer-2027_jr2029628",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -1980,7 +2399,7 @@
    "source": "Community list",
    "id": "nvidia.wd5.myworkdayjobs.com/nvidiaexternalcareersite/job/us-ca-santa-clara/product-manager-mba-intern--enterprise-ai---summer-2027_jr2026707",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2000,7 +2419,7 @@
    "source": "Community list",
    "id": "nvidia.wd5.myworkdayjobs.com/nvidiaexternalcareersite/job/us-ca-santa-clara/product-marketing-mba-intern--ai-infrastructure---summer-2027_jr2028699",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2020,7 +2439,7 @@
    "source": "Community list",
    "id": "nvidia.wd5.myworkdayjobs.com/nvidiaexternalcareersite/job/us-ca-santa-clara/product-marketing-management-mba-intern---summer-2027_jr2025672",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2040,7 +2459,7 @@
    "source": "Community list",
    "id": "nvidia.wd5.myworkdayjobs.com/nvidiaexternalcareersite/job/us-ca-santa-clara/product-marketing-manager-mba-intern--digital-health-ai---summer-2027_jr2029509",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2060,7 +2479,7 @@
    "source": "Community list",
    "id": "nvidia.wd5.myworkdayjobs.com/nvidiaexternalcareersite/job/us-ca-santa-clara/strategic-partnerships-mba-intern--enterprise-gtm---summer-2027_jr2028530",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2080,7 +2499,7 @@
    "source": "Community list",
    "id": "nvidia.wd5.myworkdayjobs.com/nvidiaexternalcareersite/job/us-ca-santa-clara/technical-product-marketing-mba-intern--ai-infrastructure---summer-2027_jr2028995",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2100,7 +2519,7 @@
    "source": "Community list",
    "id": "okta.com/company/careers",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2120,7 +2539,7 @@
    "source": "Community list",
    "id": "paypal.wd1.myworkdayjobs.com/jobs",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2140,7 +2559,7 @@
    "source": "Community list",
    "id": "careers.qualcomm.com/careers/job/446720741706",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2160,7 +2579,7 @@
    "source": "Community list",
    "id": "careers.qualcomm.com/careers/job/446721346084",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2180,7 +2599,7 @@
    "source": "Community list",
    "id": "careers.rivian.com/careers-home/jobs/33793",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2200,7 +2619,7 @@
    "source": "Community list",
    "id": "careers.roblox.com/early-career",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2220,7 +2639,7 @@
    "source": "Community list",
    "id": "job-boards.greenhouse.io/rubrik/jobs/8346967",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2240,7 +2659,7 @@
    "source": "Community list",
    "id": "job-boards.greenhouse.io/rubrik/jobs/8350601",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2260,7 +2679,7 @@
    "source": "Community list",
    "id": "careers.servicenow.com/jobs/744000161584449/sr-inbound-product-manager-intern-mba-summer-2027",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2280,7 +2699,7 @@
    "source": "Community list",
    "id": "careers.servicenow.com/jobs/744000161590090/sr-outbound-product-manager-intern-mba-summer-2027",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2300,7 +2719,7 @@
    "source": "Community list",
    "id": "careers.snap.com",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2320,7 +2739,7 @@
    "source": "Community list",
    "id": "careers.snowflake.com/us/en/university",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2340,7 +2759,7 @@
    "source": "Community list",
    "id": "job-boards.greenhouse.io/usinternshipspubliccareerssite/jobs/6221783004",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2360,7 +2779,7 @@
    "source": "Community list",
    "id": "careers.starbucks.com/discover-opportunities/internships",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2380,7 +2799,7 @@
    "source": "Community list",
    "id": "tapestry.wd108.myworkdayjobs.com/tapestry_careers/job/new-york-new-york-usa-corporate-headquarters/mba-intern--e-commerce_jr20545",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2400,7 +2819,7 @@
    "source": "Community list",
    "id": "lifeattiktok.com/search/7673137466134186245",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2420,7 +2839,7 @@
    "source": "Community list",
    "id": "lifeattiktok.com/search/7670668069613603125",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2440,7 +2859,7 @@
    "source": "Community list",
    "id": "lifeattiktok.com/search/7676283436713593093",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2460,7 +2879,7 @@
    "source": "Community list",
    "id": "careers.toasttab.com",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2480,7 +2899,7 @@
    "source": "Community list",
    "id": "egup.fa.us2.oraclecloud.com/hcmui/candidateexperience/en/sites/cx/job/20279952",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2500,7 +2919,7 @@
    "source": "Community list",
    "id": "egup.fa.us2.oraclecloud.com/hcmui/candidateexperience/en/sites/cx/job/20279379",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2520,7 +2939,7 @@
    "source": "Community list",
    "id": "egup.fa.us2.oraclecloud.com/hcmui/candidateexperience/en/sites/cx/job/20279046",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2540,7 +2959,7 @@
    "source": "Community list",
    "id": "egup.fa.us2.oraclecloud.com/hcmui/candidateexperience/en/sites/cx/job/20278958",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2560,7 +2979,7 @@
    "source": "Community list",
    "id": "careers.withwaymo.com/jobs/2027-summer-intern-mba-salesforce-product-owner-los-angeles-california-united-states",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2580,7 +2999,7 @@
    "source": "Community list",
    "id": "careers.withwaymo.com/jobs/2027-summer-intern-mba-strategic-finance-san-francisco-california-united-states",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2599,7 +3018,7 @@
    "first_seen": "2026-10-26T22:44:11Z",
    "id": "adobe.wd5.myworkdayjobs.com/external_experienced/job/san-francisco/xmlname-2027-mba-intern---corporate-development_r172745",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2618,7 +3037,7 @@
    "first_seen": "2026-10-16T18:20:59Z",
    "id": "adobe.wd5.myworkdayjobs.com/external_experienced/job/san-francisco/xmlname-2027-mba-intern---corporate-strategy_r172471",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2637,7 +3056,7 @@
    "first_seen": "2026-10-22T04:58:24Z",
    "id": "adobe.wd5.myworkdayjobs.com/external_experienced/job/new-york/xmlname-2027-mba-intern---digital-strategy-associate--strategic-advisory_r172922",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2656,7 +3075,7 @@
    "first_seen": "2026-11-11T06:37:33Z",
    "id": "adobe.wd5.myworkdayjobs.com/external_experienced/job/san-francisco/xmlname-2027-mba-intern---integrated-gtm-strategy_r173508",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2676,7 +3095,7 @@
    "source": "Community list",
    "id": "autodesk.wd1.myworkdayjobs.com/ext",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2696,7 +3115,7 @@
    "source": "Community list",
    "id": "blueorigin.wd5.myworkdayjobs.com/blueorigin/job/greater-seattle-area/summer-2027-corporate-development-intern---graduate_r71514",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2716,27 +3135,7 @@
    "source": "Community list",
    "id": "blueorigin.wd5.myworkdayjobs.com/blueorigin/job/arlington-va/summer-2027-corporate-strategy-intern---graduate_r71501",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
-   "new": false
-  },
-  {
-   "company": "Bose",
-   "role": "Corporate Development & Ventures - MBA Intern (Summer 2027)",
-   "region": "US",
-   "location": "Framingham, MA",
-   "deadline": "Not yet posted",
-   "deadlineDate": null,
-   "posted": null,
-   "url": "https://careers.bose.com/us/en",
-   "visa": "ask",
-   "type": "Strategy",
-   "level": "MBA",
-   "note": "Prior cycle: Corp Dev & Ventures MBA Intern (1st-yr of 2-yr MBA, 3-5 yrs IB/VC/PE; $30-$45/hr), posted fall 2025, removed Dec 2025. No 2027 posting yet.",
-   "first_seen": "2026-10-16T18:20:59Z",
-   "source": "Community list",
-   "id": "careers.bose.com/us/en",
-   "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2756,7 +3155,7 @@
    "source": "Community list",
    "id": "careers.chime.com/jobs",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2776,7 +3175,7 @@
    "source": "Community list",
    "id": "careers.cisco.com",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2796,7 +3195,7 @@
    "source": "Community list",
    "id": "cloudflare.com/careers/early-talent",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2816,7 +3215,7 @@
    "source": "Community list",
    "id": "jobs.comcast.com/early-career",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2836,7 +3235,7 @@
    "source": "Community list",
    "id": "databricks.com/company/careers/university-recruiting",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2856,7 +3255,7 @@
    "source": "Community list",
    "id": "disneycareers.com/en",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2876,7 +3275,7 @@
    "source": "Community list",
    "id": "jobs.ea.com/en_us/careers/jobdetail/mba-intern-platform-strategy-summer-2027/216515",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2896,7 +3295,7 @@
    "source": "Community list",
    "id": "jobs.ea.com/en_us/careers/jobdetail/strategic-planning-intern-mba/216510",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2916,7 +3315,7 @@
    "source": "Community list",
    "id": "careers.formlabs.com/job/8319365/apply",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2936,7 +3335,7 @@
    "source": "Community list",
    "id": "job-boards.greenhouse.io/gofundme/jobs/8350137",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2956,7 +3355,7 @@
    "source": "Community list",
    "id": "hp.wd5.myworkdayjobs.com/externalcareersite/job/palo-alto-california-united-states-of-america/strategy-intern_uni4672-1",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2976,7 +3375,7 @@
    "source": "Community list",
    "id": "hp.wd5.myworkdayjobs.com/externalcareersite/job/spring-texas-united-states-of-america/strategy-intern_uni4673-1",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -2996,7 +3395,7 @@
    "source": "Community list",
    "id": "hp.wd5.myworkdayjobs.com/externalcareersite/job/palo-alto-california-united-states-of-america/strategy-intern_uni4671-1",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3016,7 +3415,7 @@
    "source": "Community list",
    "id": "jobs.intuit.com/job/san-diego/summer-2027-mba-business-operations-intern-consumer-group/27595/101313096128",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3036,7 +3435,7 @@
    "source": "Community list",
    "id": "jobs.intuit.com/job/mountain-view/summer-2027-mba-corporate-strategy-and-development-intern/27595/101313096080",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3056,7 +3455,7 @@
    "source": "Community list",
    "id": "jobs.intuit.com/job/mountain-view/summer-2027-mba-finance-strategy-intern/27595/101319972336",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3076,7 +3475,7 @@
    "source": "Community list",
    "id": "jobs.intuit.com/job/mountain-view/summer-2027-mba-pricing-and-monetization-strategy-intern/27595/101313096048",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3096,7 +3495,7 @@
    "source": "Community list",
    "id": "jobs.intuit.com/job/mountain-view/summer-2027-mba-product-strategy-and-business-operations-intern-smb-and-business-platform/27595/101313096064",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3116,7 +3515,7 @@
    "source": "Community list",
    "id": "jobs.intuit.com/job/mountain-view/summer-2027-mba-strategy-and-transformation-intern-mid-market/27595/101313096112",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3136,7 +3535,7 @@
    "source": "Community list",
    "id": "ebwh.fa.us2.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/93384",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3156,7 +3555,7 @@
    "source": "Community list",
    "id": "micron.wd1.myworkdayjobs.com/external/job/san-jose-ca/sales-strategy-and-operations-summer-intern_jr116055",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3176,7 +3575,7 @@
    "source": "Community list",
    "id": "nvidia.wd5.myworkdayjobs.com/nvidiaexternalcareersite/job/us-ca-santa-clara/corporate-development-mba-intern---summer-2027_jr2029532-1",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3196,7 +3595,7 @@
    "source": "Community list",
    "id": "nvidia.wd5.myworkdayjobs.com/nvidiaexternalcareersite/job/france-courbevoie/go-to-market-strategy-intern_jr2029657",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3216,7 +3615,7 @@
    "source": "Community list",
    "id": "explore.jobs.netflix.net/careers/job/790319427586",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3236,7 +3635,7 @@
    "source": "Community list",
    "id": "nike.wd1.myworkdayjobs.com/nke/job/beaverton-oregon/nike--inc-digital-growth-graduate-internship_r-92073-1",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3256,7 +3655,7 @@
    "source": "Community list",
    "id": "careers.rivian.com",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3276,7 +3675,7 @@
    "source": "Community list",
    "id": "lifeatspotify.com/start-your-journey/students",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3296,7 +3695,7 @@
    "source": "Community list",
    "id": "lifeattiktok.com/search/7668821366074427701",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3316,7 +3715,7 @@
    "source": "Community list",
    "id": "lifeattiktok.com/search/7669921687043541253",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3336,7 +3735,7 @@
    "source": "Community list",
    "id": "lifeattiktok.com/search/7669924879914862901",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3356,7 +3755,7 @@
    "source": "Community list",
    "id": "lifeattiktok.com/search/7670219314064738565",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3376,7 +3775,7 @@
    "source": "Community list",
    "id": "lifeattiktok.com/search/7668751182047758597",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3396,7 +3795,7 @@
    "source": "Community list",
    "id": "lifeattiktok.com/search/7669945224375290165",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3416,7 +3815,7 @@
    "source": "Community list",
    "id": "lifeattiktok.com/search/7683679497136179509",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3436,7 +3835,7 @@
    "source": "Community list",
    "id": "lifeattiktok.com/search/7668820702623467781",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3456,7 +3855,7 @@
    "source": "Community list",
    "id": "lifeattiktok.com/search/7667851312545515781",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3476,7 +3875,7 @@
    "source": "Community list",
    "id": "lifeattiktok.com/search/7683675373903415557",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3496,7 +3895,7 @@
    "source": "Community list",
    "id": "jobs.uber.com/en/teams/emerging-talent",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3516,7 +3915,7 @@
    "source": "Community list",
    "id": "job-boards.greenhouse.io/vannevarlabs/jobs/5240982007",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3536,7 +3935,7 @@
    "source": "Community list",
    "id": "careers.walmart.com/us/en/home/careers-areas/students",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3556,7 +3955,7 @@
    "source": "Community list",
    "id": "careers.wbd.com",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3576,7 +3975,7 @@
    "source": "Community list",
    "id": "careers.withwaymo.com/jobs/2027-summer-intern-mba-operations-planning-san-francisco-california-united-states",
    "status": "open",
-   "last_seen": "2026-12-01T05:34:43Z",
+   "last_seen": "2026-12-01T05:55:04Z",
    "new": false
   },
   {
@@ -3961,11 +4360,45 @@
   }
  ],
  "ignored": {
-  "amazon.jobs/en/jobs/10493144/2027-mba-marketing-manager-mm-internship": "2026-12-01T05:34:43Z",
+  "amazon.jobs/en/jobs/10493144/2027-mba-marketing-manager-mm-internship": "2026-12-01T05:55:04Z",
   "jj.wd5.myworkdayjobs.com/jj/job/santa-clara-california-united-states-of-america/research---development-leadership-development-program--rdldp---summer-2027-internship_r-096476": "2026-11-11T06:37:33Z",
-  "mmc.wd1.myworkdayjobs.com/mmc/job/madrid---castellana/oliver-wyman--2027-off-cycle-intern-consultant--m-f-d----spanish-or-portuguese-speaker---iberia_r_352312-1": "2026-12-01T05:34:43Z"
+  "mmc.wd1.myworkdayjobs.com/mmc/job/madrid---castellana/oliver-wyman--2027-off-cycle-intern-consultant--m-f-d----spanish-or-portuguese-speaker---iberia_r_352312-1": "2026-12-01T05:55:04Z"
  },
  "runs": [
+  {
+   "at": "2026-12-01T05:55:04Z",
+   "seconds": 35.1,
+   "ai_calls": 21,
+   "new": 21,
+   "closed": 0,
+   "reopened": 0,
+   "skipped_known": 160,
+   "sources": {
+    "Amazon Jobs": "4 listed, 0 new",
+    "Workday": "25 listed, 0 new",
+    "Greenhouse": "21 listed, 21 new",
+    "J.P. Morgan": "0 listed, 0 new",
+    "Teamtailor": "2 listed, 0 new",
+    "Community list": "139 listed, 0 new"
+   }
+  },
+  {
+   "at": "2026-12-01T05:54:10Z",
+   "seconds": 40.3,
+   "ai_calls": 23,
+   "new": 23,
+   "closed": 0,
+   "reopened": 0,
+   "skipped_known": 158,
+   "sources": {
+    "Amazon Jobs": "4 listed, 0 new",
+    "Workday": "25 listed, 5 new",
+    "Greenhouse": "17 listed, 17 new",
+    "J.P. Morgan": "0 listed, 0 new",
+    "Teamtailor": "2 listed, 1 new",
+    "Community list": "139 listed, 0 new"
+   }
+  },
   {
    "at": "2026-12-01T05:34:43Z",
    "seconds": 16.0,
@@ -4353,34 +4786,6 @@
   {
    "at": "2026-11-18T20:38:52Z",
    "seconds": 13.1,
-   "ai_calls": 0,
-   "new": 0,
-   "closed": 0,
-   "reopened": 0,
-   "skipped_known": 141,
-   "sources": {
-    "Amazon Jobs": "4 listed, 0 new",
-    "Workday": "20 listed, 0 new",
-    "Community list": "126 listed, 0 new"
-   }
-  },
-  {
-   "at": "2026-11-18T07:38:50Z",
-   "seconds": 13.2,
-   "ai_calls": 0,
-   "new": 0,
-   "closed": 0,
-   "reopened": 0,
-   "skipped_known": 141,
-   "sources": {
-    "Amazon Jobs": "4 listed, 0 new",
-    "Workday": "20 listed, 0 new",
-    "Community list": "126 listed, 0 new"
-   }
-  },
-  {
-   "at": "2026-11-17T21:01:35Z",
-   "seconds": 12.9,
    "ai_calls": 0,
    "new": 0,
    "closed": 0,

@@ -134,7 +134,7 @@
 <div class="wrap">
   <header>
     <h1>Summer 2027 <span>MBA Internship</span> Feed</h1>
-    <p>Consulting, leadership development programs (LDPs) and strategy roles in the US and China, plus asset management internships in Hong Kong (MBA and analyst level). An agent checks live job feeds every 6 hours, remembers what it has already seen, and updates this page. Each card links to the employer's own posting.</p>
+    <p>Consulting, leadership development programs (LDPs) and strategy roles in the US and China, plus Hong Kong finance internships (private equity, asset management, hedge funds, trading, equity research and banking) at MBA and analyst level. An agent checks live job feeds every 6 hours, remembers what it has already seen, and updates this page. Each card links to the employer's own posting.</p>
     <div class="status">
       <span class="stamp" id="updated"><span class="dot"></span>Loading latest data…</span>
       <span class="stamp" id="summary"></span>
@@ -164,7 +164,8 @@
       <button class="chip" data-v="Consulting">Consulting</button>
       <button class="chip" data-v="LDP">LDP / Rotational</button>
       <button class="chip" data-v="Strategy">Corp Strategy</button>
-      <button class="chip" data-v="AM">Asset Mgmt / Buy-side</button>
+      <button class="chip" data-v="AM">Asset Mgmt / PE</button>
+      <button class="chip" data-v="Finance">Trading / Research / Banking</button>
       <button class="chip" data-v="Other">Other MBA roles</button>
     </div>
     <div class="group" data-filter="level">
@@ -187,7 +188,7 @@
       <li>Expected MBB first-year MBA deadlines fall in <b>November 2026</b>, and many schools set their own dates. Your school's career office (e.g., Yale SOM CDO) will have the exact dates for your program.</li>
       <li>For China postings, also check the employer's WeChat campus-recruiting (校园招聘) account. Many China MBA intern roles are posted there first.</li>
       <li>"Careers portal" cards mean no 2027 MBA posting was confirmed yet. Bookmark the page and check back.</li>
-      <li><b>Live feed</b> cards come from Amazon Jobs, company Workday sites, Greenhouse and Teamtailor job boards (Point72, Coller Capital) and a community-maintained MBA internship list. The agent reads each new posting once to fill in deadline, visa language and a short note. When a posting disappears, it moves to "Recently closed."</li>
+      <li><b>Live feed</b> cards come from Amazon Jobs, company Workday sites, Greenhouse, Teamtailor and Oracle job boards (Point72, Schonfeld, ExodusPoint, Jump, IMC, Tower, Squarepoint, Flow Traders, Coller Capital, J.P. Morgan) and a community-maintained MBA internship list. The agent reads each new posting once to fill in deadline, visa language and a short note. When a posting disappears, it moves to "Recently closed."</li>
     </ul>
     <h3>Research sources</h3>
     <ul>
@@ -206,8 +207,8 @@
 // Roles come from data.json, which the internship agent (scripts/agent.py) rewrites every 6 hours.
 // To add a hand-picked role, edit curated.json; the agent merges it in on its next run.
 const VISA_LABEL = { yes: "Sponsors", ask: "Not stated · ask", no: "No sponsorship", cn: "China work eligibility", hk: "HK work visa" };
-const TYPE_LABEL = { Consulting: "Consulting", LDP: "LDP / Rotational", Strategy: "Corp Strategy", AM: "Asset Mgmt / Buy-side", Other: "Other MBA role" };
-const TYPE_ORDER = { Consulting: 0, LDP: 1, Strategy: 2, AM: 3, Other: 4 };
+const TYPE_LABEL = { Consulting: "Consulting", LDP: "LDP / Rotational", Strategy: "Corp Strategy", AM: "Asset Mgmt / PE", Finance: "Trading / Research / Banking", Other: "Other MBA role" };
+const TYPE_ORDER = { Consulting: 0, LDP: 1, Strategy: 2, AM: 3, Finance: 4, Other: 5 };
 const state = { region: "all", type: "all", level: "all", q: "", showNo: false, newOnly: false };
 const levelOf = r => r.level || "MBA";
 let ROLES = [];

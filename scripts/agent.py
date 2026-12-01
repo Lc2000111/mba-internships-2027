@@ -54,23 +54,41 @@ WORKDAY_SITES = [
     ("General Motors", "generalmotors.wd5", "generalmotors", "Careers_GM", ["MBA 2027"]),
     # Hong Kong asset management: analyst-level internships are wanted too (mba_only=False keeps HK roles only)
     ("Invesco", "invesco.wd1", "invesco", "IVZ", ["2027 Summer Internship Hong Kong", "MBA 2027"], False),
+    ("Deutsche Bank / DWS", "db.wd3", "db", "DBWebsite", ["Hong Kong intern", "Hong Kong 2027 Summer Internship"], False),
+    ("Citi", "citi.wd5", "citi", "2", ["Hong Kong Summer Analyst 2027", "Hong Kong intern"], False),
+    ("Wellington Management", "wellington.wd5", "wellington", "External", ["Hong Kong intern"], False),
 ]
-# Greenhouse job boards: (company, board token). Hong Kong internships only.
-GREENHOUSE_BOARDS = [("Point72", "point72")]
+# Greenhouse job boards: (company, board token). Hong Kong finance internships only.
+GREENHOUSE_BOARDS = [
+    ("Point72", "point72"), ("Schonfeld", "schonfeld"), ("ExodusPoint", "exoduspoint"),
+    ("Jump Trading", "jumptrading"), ("IMC Trading", "imc"), ("Tower Research Capital", "towerresearchcapital"),
+    ("Squarepoint Capital", "squarepointcapital"), ("Flow Traders", "flowtraders"), ("Jane Street", "janestreet"),
+    ("DRW", "drweng"),
+]
+# J.P. Morgan's Oracle careers site: keyword searches, Hong Kong internships only.
+JPM_QUERIES = ["Hong Kong Internship", "Hong Kong Summer Analyst", "Hong Kong Summer Associate", "Hong Kong Off-Cycle"]
 # Teamtailor career sites: (company, subdomain). MBA internships anywhere, or any Hong Kong internship.
 TEAMTAILOR_SITES = [("Coller Capital", "collercapital-1660725598")]
 AMAZON_QUERIES = ["MBA 2027", "2027 MBA internship", "Leadership Development Program 2027 intern", "MBA intern China"]
 COMMUNITY_URL = "https://raw.githubusercontent.com/TrevorDohm/MBA-Tech-Internships-2027/main/README.md"
 COMMUNITY_SECTIONS = {"PM": "Other", "STRATEGY": "Strategy", "PMM": "Other", "FINANCE": "Other"}
 
-INTERNISH = re.compile(r"\bintern(s|ship|ships)?\b|summer associate|summer consultant|summer \d{4}|summer analyst", re.I)
+INTERNISH = re.compile(r"\bintern(s|ship|ships)?\b|summer associate|summer consultant|summer \d{4}|summer analyst|off-cycle", re.I)
+# Hong Kong feeds want finance roles only; skip pure tech, legal and HR internships.
+NON_FINANCE = re.compile(r"software|developer|\bengineer|infrastructure|legal|counsel|human resources|\bHR\b|"
+                         r"recruit|graphic|design|cyber|actuar|communications", re.I)
 MBAISH = re.compile(r"\bmba\b|leadership development|\bldp\b|summer associate|summer consultant", re.I)
 FULLTIME = re.compile(r"full[- ]?time|co-?op\b", re.I)
 HONG_KONG = re.compile(r"hong kong|kowloon|central and western|\bHKG?\b|\bHKSAR\b", re.I)
 CHINA = re.compile(r"china|shanghai|beijing|shenzhen|guangzhou|hangzhou|\bchn\b", re.I)
 ASSET_MGMT = re.compile(r"asset management|investment management|investment specialist|private equity|private investing|"
-                        r"alternatives|hedge fund|portfolio|equity (research|analyst)|investment (analyst|team|services)|"
-                        r"long/short|multi[- ]asset|point72|coller|invesco|trader intern", re.I)
+                        r"alternatives|hedge fund|portfolio|investment (analyst|team|services)|multi[- ]asset|"
+                        r"venture|\bDWS\b|wellington|invesco|coller", re.I)
+FINANCE = re.compile(r"trad(er|ing)|quant|markets|equity (research|analyst)|research (analyst|intern)|long/short|"
+                     r"investment banking|capital markets|corporate banking|commercial banking|private bank|wealth|"
+                     r"rates|fixed income|middle office|treasury|corporate access|\bM&A\b|summer analyst|"
+                     r"jump trading|imc trading|tower research|squarepoint|flow traders|jane street|drw|"
+                     r"point72|schonfeld|exoduspoint", re.I)
 US_STATES = ("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY "
              "NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY").split()
 US = re.compile(r"(?i:united states|remote|new york|san francisco|seattle)|\bU\.?S\.?A?\b|, (" + "|".join(US_STATES) + r")\b")
@@ -150,6 +168,8 @@ def type_of(company, title, default="Other"):
     t = f"{company} {title}".lower()
     if ASSET_MGMT.search(t):
         return "AM"
+    if FINANCE.search(t):
+        return "Finance"
     if re.search(r"consult|oliver wyman|summer associate", t) and "product" not in t:
         return "Consulting"
     if re.search(r"leadership|development program|\bldp\b|fldp|mldp|rotation|accelerator|pathways", t):
@@ -235,11 +255,13 @@ class Classifier:
         prompt = (
             "You screen job postings for a first-year MBA student looking for a Summer 2027 internship "
             "in consulting, leadership development programs (LDP), corporate strategy, or asset management. "
-            "They also want analyst-level (undergrad/master's) asset management or investing internships in Hong Kong.\n"
+            "They also want any finance internship in Hong Kong at MBA or analyst (undergrad/master's) level: private equity, "
+            "asset management, hedge funds, trading, equity research, banking and markets.\n"
             "Return ONLY a JSON object with these keys:\n"
             '  "relevant": true if this is a Summer 2027 internship open to MBA students, OR any 2027 summer '
-            "internship in Hong Kong in asset management / investing / buy-side, else false\n"
-            '  "type": one of "Consulting", "LDP", "Strategy", "AM" (asset management, investing, buy-side), "Other"\n'
+            "internship in Hong Kong in a finance role (not pure software, legal or HR), else false\n"
+            '  "type": one of "Consulting", "LDP", "Strategy", "AM" (asset management, private equity, investing), '
+            '"Finance" (trading, quant, equity research, banking, markets), "Other"\n'
             '  "level": "MBA" if the posting targets MBA / advanced-degree students, otherwise "Analyst"\n'
             '  "visa": "yes" if the posting explicitly offers visa sponsorship, "no" if it explicitly rules '
             'sponsorship out or requires permanent work authorization, otherwise "ask"\n'
@@ -253,7 +275,7 @@ class Classifier:
             text = resp.output_text.strip()
             text = re.sub(r"^```(json)?|```$", "", text, flags=re.M).strip()
             out = json.loads(text)
-            if out.get("type") not in ("Consulting", "LDP", "Strategy", "AM", "Other"):
+            if out.get("type") not in ("Consulting", "LDP", "Strategy", "AM", "Finance", "Other"):
                 out["type"] = None
             if out.get("level") not in ("MBA", "Analyst"):
                 out["level"] = None
@@ -316,6 +338,8 @@ def source_workday():
                         continue
                     if mba_only and not MBAISH.search(title) and company != "Marsh McLennan":
                         continue
+                    if not mba_only and NON_FINANCE.search(title):
+                        continue
                     seen.add(rid)
 
                     def enrich(company=company, api=api, path=path, title=title, link=link, posted=p.get("postedOn"),
@@ -351,9 +375,9 @@ def source_greenhouse():
     for company, board in GREENHOUSE_BOARDS:
         for j in http_json(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs").get("jobs", []):
             title, loc = j.get("title", "").strip(), j.get("location", {}).get("name", "")
-            if not HONG_KONG.search(loc) or not INTERNISH.search(title) or FULLTIME.search(title):
+            if not HONG_KONG.search(loc) or not INTERNISH.search(title) or FULLTIME.search(title) or NON_FINANCE.search(title):
                 continue
-            link = j["absolute_url"].split("?")[0]
+            link = j["absolute_url"]  # some firms (e.g. Jump) share one careers URL and differ only by ?gh_jid=
 
             def enrich(company=company, board=board, j=j, title=title, loc=loc, link=link):
                 d = http_json(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs/{j['id']}")
@@ -362,6 +386,36 @@ def source_greenhouse():
                     "company": company, "role": title, "region": "Hong Kong", "location": loc,
                     "deadline": "Rolling", "deadlineDate": None,
                     "posted": (j.get("updated_at") or "")[:10] or None, "url": link,
+                    "visa": visa_from_text(text), "_text": text,
+                }
+            stubs.append({"id": f"greenhouse:{board}:{j['id']}", "url": link, "enrich": enrich})
+    return stubs
+
+
+def source_jpm():
+    """J.P. Morgan posts on Oracle Recruiting Cloud, which has a public JSON API."""
+    base = "https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest"
+    stubs, seen = [], set()
+    for q in JPM_QUERIES:
+        url = (f"{base}/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;"
+               f"siteNumber=CX_1001,keyword=%22{urllib.parse.quote(q)}%22,limit=100")
+        for r in http_json(url)["items"][0].get("requisitionList", []):
+            title, loc = r.get("Title", ""), r.get("PrimaryLocation") or ""
+            if r["Id"] in seen or not HONG_KONG.search(loc + " " + title) or not INTERNISH.search(title) \
+                    or FULLTIME.search(title) or NON_FINANCE.search(title):
+                continue
+            seen.add(r["Id"])
+            link = f"https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/{r['Id']}"
+
+            def enrich(r=r, title=title, loc=loc, link=link):
+                d = http_json(f"{base}/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&"
+                              f"finder=ById;Id=%22{r['Id']}%22,siteNumber=CX_1001")["items"]
+                text = strip_html(d[0].get("ExternalDescriptionStr")) if d else ""
+                end = ((d[0].get("ExternalPostedEndDate") or "")[:10] or None) if d else None
+                return {
+                    "company": "J.P. Morgan", "role": title, "region": "Hong Kong", "location": loc,
+                    "deadline": pretty_date(end) if end else "Rolling", "deadlineDate": end,
+                    "posted": (r.get("PostedDate") or "")[:10] or None, "url": link,
                     "visa": visa_from_text(text), "_text": text,
                 }
             stubs.append({"id": norm_url(link), "url": link, "enrich": enrich})
@@ -447,7 +501,7 @@ def source_community():
 
 
 SOURCES = [("Amazon Jobs", source_amazon), ("Workday", source_workday), ("Greenhouse", source_greenhouse),
-           ("Teamtailor", source_teamtailor), ("Community list", source_community)]
+           ("J.P. Morgan", source_jpm), ("Teamtailor", source_teamtailor), ("Community list", source_community)]
 
 
 # ---------------------------------------------------------------- agent loop
