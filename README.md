@@ -8,7 +8,7 @@ Consulting, LDP and strategy MBA internships in the US and China, with visa-spon
 
 `scripts/agent.py` is a small agent that runs every 6 hours on GitHub Actions (`.github/workflows/agent.yml`):
 
-1. Pulls current postings from Amazon Jobs, several company Workday sites, and a community MBA internship list.
+1. Pulls current postings from Amazon Jobs, company Workday sites, Greenhouse and Teamtailor job boards, and a community MBA internship list (US, China and Hong Kong asset management).
 2. Checks them against its memory in `data.json`. Only postings it hasn't seen before get fetched in full
    and classified (by `gpt-6-luna` through Portkey when the `PORTKEY_API_KEY` secret is set, otherwise by keyword rules).
 3. Marks postings that disappeared as closed, and merges in the hand-picked roles in `curated.json`.

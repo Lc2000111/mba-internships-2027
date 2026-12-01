@@ -52,15 +52,25 @@ WORKDAY_SITES = [
     ("Marsh McLennan", "mmc.wd1", "mmc", "MMC", ["MBA Summer Associate", "MBA 2027"]),
     ("HP", "hp.wd5", "hp", "ExternalCareerSite", ["MBA intern", "Strategy Intern"]),
     ("General Motors", "generalmotors.wd5", "generalmotors", "Careers_GM", ["MBA 2027"]),
+    # Hong Kong asset management: analyst-level internships are wanted too (mba_only=False keeps HK roles only)
+    ("Invesco", "invesco.wd1", "invesco", "IVZ", ["2027 Summer Internship Hong Kong", "MBA 2027"], False),
 ]
+# Greenhouse job boards: (company, board token). Hong Kong internships only.
+GREENHOUSE_BOARDS = [("Point72", "point72")]
+# Teamtailor career sites: (company, subdomain). MBA internships anywhere, or any Hong Kong internship.
+TEAMTAILOR_SITES = [("Coller Capital", "collercapital-1660725598")]
 AMAZON_QUERIES = ["MBA 2027", "2027 MBA internship", "Leadership Development Program 2027 intern", "MBA intern China"]
 COMMUNITY_URL = "https://raw.githubusercontent.com/TrevorDohm/MBA-Tech-Internships-2027/main/README.md"
 COMMUNITY_SECTIONS = {"PM": "Other", "STRATEGY": "Strategy", "PMM": "Other", "FINANCE": "Other"}
 
-INTERNISH = re.compile(r"intern|summer associate|summer consultant|summer \d{4}|summer analyst", re.I)
+INTERNISH = re.compile(r"\bintern(s|ship|ships)?\b|summer associate|summer consultant|summer \d{4}|summer analyst", re.I)
 MBAISH = re.compile(r"\bmba\b|leadership development|\bldp\b|summer associate|summer consultant", re.I)
 FULLTIME = re.compile(r"full[- ]?time|co-?op\b", re.I)
-CHINA = re.compile(r"china|shanghai|beijing|shenzhen|guangzhou|hangzhou|hong kong|\bchn\b", re.I)
+HONG_KONG = re.compile(r"hong kong|kowloon|central and western|\bHKG?\b|\bHKSAR\b", re.I)
+CHINA = re.compile(r"china|shanghai|beijing|shenzhen|guangzhou|hangzhou|\bchn\b", re.I)
+ASSET_MGMT = re.compile(r"asset management|investment management|investment specialist|private equity|private investing|"
+                        r"alternatives|hedge fund|portfolio|equity (research|analyst)|investment (analyst|team|services)|"
+                        r"long/short|multi[- ]asset|point72|coller|invesco|trader intern", re.I)
 US_STATES = ("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY "
              "NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY").split()
 US = re.compile(r"(?i:united states|remote|new york|san francisco|seattle)|\bU\.?S\.?A?\b|, (" + "|".join(US_STATES) + r")\b")
@@ -118,6 +128,8 @@ def strip_html(s):
 
 
 def region_of(text):
+    if HONG_KONG.search(text or ""):
+        return "Hong Kong"
     if CHINA.search(text or ""):
         return "China"
     if US.search(text or ""):
@@ -125,8 +137,19 @@ def region_of(text):
     return None
 
 
+def level_of(title, text=""):
+    """MBA-level if the title says so, or the posting asks for an MBA / advanced degree; otherwise analyst-level."""
+    if re.search(r"\bMBA\b|summer associate|summer consultant", title, re.I):
+        return "MBA"
+    if re.search(r"\bMBA\b|advanced degree", text or ""):
+        return "MBA"
+    return "Analyst"
+
+
 def type_of(company, title, default="Other"):
     t = f"{company} {title}".lower()
+    if ASSET_MGMT.search(t):
+        return "AM"
     if re.search(r"consult|oliver wyman|summer associate", t) and "product" not in t:
         return "Consulting"
     if re.search(r"leadership|development program|\bldp\b|fldp|mldp|rotation|accelerator|pathways", t):
@@ -211,10 +234,13 @@ class Classifier:
             return None
         prompt = (
             "You screen job postings for a first-year MBA student looking for a Summer 2027 internship "
-            "in consulting, leadership development programs (LDP), or corporate strategy.\n"
+            "in consulting, leadership development programs (LDP), corporate strategy, or asset management. "
+            "They also want analyst-level (undergrad/master's) asset management or investing internships in Hong Kong.\n"
             "Return ONLY a JSON object with these keys:\n"
-            '  "relevant": true if this is a Summer 2027 internship open to MBA students, else false\n'
-            '  "type": one of "Consulting", "LDP", "Strategy", "Other"\n'
+            '  "relevant": true if this is a Summer 2027 internship open to MBA students, OR any 2027 summer '
+            "internship in Hong Kong in asset management / investing / buy-side, else false\n"
+            '  "type": one of "Consulting", "LDP", "Strategy", "AM" (asset management, investing, buy-side), "Other"\n'
+            '  "level": "MBA" if the posting targets MBA / advanced-degree students, otherwise "Analyst"\n'
             '  "visa": "yes" if the posting explicitly offers visa sponsorship, "no" if it explicitly rules '
             'sponsorship out or requires permanent work authorization, otherwise "ask"\n'
             '  "note": at most 30 words of facts a candidate needs (dates, pay, eligibility, location). No hype.\n\n'
@@ -227,8 +253,10 @@ class Classifier:
             text = resp.output_text.strip()
             text = re.sub(r"^```(json)?|```$", "", text, flags=re.M).strip()
             out = json.loads(text)
-            if out.get("type") not in ("Consulting", "LDP", "Strategy", "Other"):
+            if out.get("type") not in ("Consulting", "LDP", "Strategy", "AM", "Other"):
                 out["type"] = None
+            if out.get("level") not in ("MBA", "Analyst"):
+                out["level"] = None
             if out.get("visa") not in ("yes", "no", "ask"):
                 out["visa"] = "ask"
             return out
@@ -252,7 +280,7 @@ def source_amazon():
                 continue
             seen.add(j["id"])
             cc = j.get("country_code")
-            region = "US" if cc == "USA" else "China" if cc in ("CHN", "HKG") else None
+            region = {"USA": "US", "CHN": "China", "HKG": "Hong Kong"}.get(cc)
             if not region:
                 continue
             link = "https://www.amazon.jobs" + j["job_path"]
@@ -272,7 +300,8 @@ def source_amazon():
 
 def source_workday():
     stubs, seen = [], set()
-    for company, host, tenant, site, queries in WORKDAY_SITES:
+    for company, host, tenant, site, queries, *opts in WORKDAY_SITES:
+        mba_only = opts[0] if opts else True
         api = f"https://{host}.myworkdayjobs.com/wday/cxs/{tenant}/{site}"
         for q in queries:
             offset, total = 0, 1
@@ -285,17 +314,18 @@ def source_workday():
                     rid = norm_url(link)
                     if rid in seen or not INTERNISH.search(title) or FULLTIME.search(title):
                         continue
-                    if not MBAISH.search(title) and company != "Marsh McLennan":
+                    if mba_only and not MBAISH.search(title) and company != "Marsh McLennan":
                         continue
                     seen.add(rid)
 
-                    def enrich(company=company, api=api, path=path, title=title, link=link, posted=p.get("postedOn")):
+                    def enrich(company=company, api=api, path=path, title=title, link=link, posted=p.get("postedOn"),
+                               mba_only=mba_only):
                         info = http_json(f"{api}{path}").get("jobPostingInfo", {})
                         text = strip_html(info.get("jobDescription"))
                         locs = [info.get("location", "")] + (info.get("additionalLocations") or [])
                         country = (info.get("country") or {}).get("descriptor", "")
                         region = region_of(country) or region_of(" ".join(locs))
-                        if region is None:
+                        if region is None or (not mba_only and region != "Hong Kong" and not MBAISH.search(title)):
                             return None
                         name = company
                         if company == "Marsh McLennan":
@@ -312,6 +342,64 @@ def source_workday():
                         }
                     stubs.append({"id": rid, "url": link, "enrich": enrich})
                 offset += 20
+    return stubs
+
+
+def source_greenhouse():
+    """Hong Kong internships from firms that post on Greenhouse (e.g. Point72)."""
+    stubs = []
+    for company, board in GREENHOUSE_BOARDS:
+        for j in http_json(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs").get("jobs", []):
+            title, loc = j.get("title", "").strip(), j.get("location", {}).get("name", "")
+            if not HONG_KONG.search(loc) or not INTERNISH.search(title) or FULLTIME.search(title):
+                continue
+            link = j["absolute_url"].split("?")[0]
+
+            def enrich(company=company, board=board, j=j, title=title, loc=loc, link=link):
+                d = http_json(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs/{j['id']}")
+                text = strip_html(__import__("html").unescape(d.get("content", "")))
+                return {
+                    "company": company, "role": title, "region": "Hong Kong", "location": loc,
+                    "deadline": "Rolling", "deadlineDate": None,
+                    "posted": (j.get("updated_at") or "")[:10] or None, "url": link,
+                    "visa": visa_from_text(text), "_text": text,
+                }
+            stubs.append({"id": norm_url(link), "url": link, "enrich": enrich})
+    return stubs
+
+
+def source_teamtailor():
+    """Teamtailor career sites publish an RSS feed of open jobs (e.g. Coller Capital)."""
+    stubs = []
+    for company, sub in TEAMTAILOR_SITES:
+        rss = http(f"https://{sub}.teamtailor.com/jobs.rss")
+        for item in re.findall(r"<item>(.*?)</item>", rss, re.S):
+            get = lambda tag: (re.search(rf"<{tag}>(.*?)</{tag}>", item, re.S) or [None, ""])[1].strip()
+            title, link = get("title"), get("link")
+            countries = " ".join(re.findall(r"<tt:country>(.*?)</tt:country>", item)) + " " + title
+            city = ", ".join(c.strip() for c in re.findall(r"<tt:city>(.*?)</tt:city>", item) if c.strip())
+            region = region_of(countries)
+            if not region or not INTERNISH.search(title) or FULLTIME.search(title):
+                continue
+            if region != "Hong Kong" and not MBAISH.search(title):
+                continue
+            posted = None
+            try:
+                posted = datetime.strptime(get("pubDate"), "%a, %d %b %Y %H:%M:%S %z").date().isoformat()
+            except ValueError:
+                pass
+
+            def enrich(company=company, title=title, link=link, region=region, posted=posted, city=city):
+                page = http(link)
+                m = re.search(r'"description":"(.*?)","', page)
+                text = strip_html(json.loads(f'"{m.group(1)}"')) if m else ""
+                return {
+                    "company": company, "role": re.sub(r"\s+", " ", title), "region": region,
+                    "location": city or region,
+                    "deadline": "Rolling", "deadlineDate": None, "posted": posted, "url": link,
+                    "visa": visa_from_text(text), "_text": text,
+                }
+            stubs.append({"id": norm_url(link), "url": link, "enrich": enrich})
     return stubs
 
 
@@ -350,15 +438,16 @@ def source_community():
                 "company": company, "role": role, "region": region, "location": loc,
                 "deadline": "Not yet posted" if expected else "Open now", "deadlineDate": None,
                 "posted": None if expected else parse_date(posted), "url": link.group(1),
-                "visa": "yes" if "✅" in visa else "no" if "🚫" in visa else "ask",
-                "type": type_of(company, role, default_type),
+                "visa": "yes" if "✅" in visa else "no" if "🚫" in visa else "hk" if region == "Hong Kong" else "ask",
+                "type": type_of(company, role, default_type), "level": "MBA",
                 "note": note[:260] + ("…" if len(note) > 260 else ""),
             }
             stubs.append({"id": norm_url(item["url"]), "url": item["url"], "enrich": (lambda item=item: item), "cheap": True})
     return stubs
 
 
-SOURCES = [("Amazon Jobs", source_amazon), ("Workday", source_workday), ("Community list", source_community)]
+SOURCES = [("Amazon Jobs", source_amazon), ("Workday", source_workday), ("Greenhouse", source_greenhouse),
+           ("Teamtailor", source_teamtailor), ("Community list", source_community)]
 
 
 # ---------------------------------------------------------------- agent loop
@@ -383,12 +472,16 @@ def finish_role(role, ai, source):
         if role.get("visa") == "ask":  # explicit posting language (rules) wins over the model
             role["visa"] = ai.get("visa", "ask")
         role["note"] = (ai.get("note") or "").strip()
+        role["level"] = ai.get("level") or level_of(role["role"], text)
     else:
         role["type"] = forced_type or role.get("type") or type_of(role["company"], role["role"])
         role.setdefault("note", "")
         if not role["note"] and text:
             m = re.search(r"[^.]*\b(weeks?|pay|salary|\$)[^.]*\.", text, re.I)
             role["note"] = (m.group(0).strip()[:220] if m else "")
+        role.setdefault("level", level_of(role["role"], text))
+    if role.get("region") == "Hong Kong" and role.get("visa") != "no":
+        role["visa"] = "hk"  # sponsorship language on HK postings rarely exists; flag the HK work-visa question instead
     role["source"] = source
     return role
 

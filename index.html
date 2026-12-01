@@ -100,6 +100,8 @@
   .visa.ask   { background: #fef3c7; color: var(--amber); }
   .visa.no    { background: #fee2e2; color: var(--red); }
   .visa.cn    { background: var(--pink-dim); color: var(--pink-soft); }
+  .visa.hk    { background: #e0e7ff; color: #3730a3; }
+  .tag.level  { color: #3730a3; border-color: #c7d2fe; background: #eef2ff; }
   dl { margin: 0; display: grid; grid-template-columns: 82px 1fr; gap: 4px 10px; font-size: 14px; }
   dt { color: var(--muted); }
   dd { margin: 0; }
@@ -132,7 +134,7 @@
 <div class="wrap">
   <header>
     <h1>Summer 2027 <span>MBA Internship</span> Feed</h1>
-    <p>Consulting, leadership development programs (LDPs) and strategy roles in the US and China. An agent checks live job feeds every 6 hours, remembers what it has already seen, and updates this page. Each card links to the employer's own posting.</p>
+    <p>Consulting, leadership development programs (LDPs) and strategy roles in the US and China, plus asset management internships in Hong Kong (MBA and analyst level). An agent checks live job feeds every 6 hours, remembers what it has already seen, and updates this page. Each card links to the employer's own posting.</p>
     <div class="status">
       <span class="stamp" id="updated"><span class="dot"></span>Loading latest data…</span>
       <span class="stamp" id="summary"></span>
@@ -146,6 +148,7 @@
       <li><span class="visa ask">Not stated · ask</span> The posting doesn't say. Ask the recruiter before you invest time.</li>
       <li><span class="visa no">No sponsorship</span> The posting rules out sponsorship. These cards are hidden by default.</li>
       <li><span class="visa cn">China work eligibility</span> China roles generally require Chinese citizenship or a valid China work permit.</li>
+      <li><span class="visa hk">HK work visa</span> Unless you're a Hong Kong permanent resident, or a student at a Hong Kong university (who can intern under a No Objection Letter), you'll usually need the employer to sponsor a training or employment visa. Ask early.</li>
     </ul>
   </div>
 
@@ -154,13 +157,20 @@
       <button class="chip on" data-v="all">All regions</button>
       <button class="chip" data-v="US">US</button>
       <button class="chip" data-v="China">China</button>
+      <button class="chip" data-v="Hong Kong">Hong Kong</button>
     </div>
     <div class="group" data-filter="type">
       <button class="chip on" data-v="all">All types</button>
       <button class="chip" data-v="Consulting">Consulting</button>
       <button class="chip" data-v="LDP">LDP / Rotational</button>
       <button class="chip" data-v="Strategy">Corp Strategy</button>
+      <button class="chip" data-v="AM">Asset Mgmt / Buy-side</button>
       <button class="chip" data-v="Other">Other MBA roles</button>
+    </div>
+    <div class="group" data-filter="level">
+      <button class="chip on" data-v="all">All levels</button>
+      <button class="chip" data-v="MBA">MBA</button>
+      <button class="chip" data-v="Analyst">Analyst</button>
     </div>
     <input type="search" id="q" placeholder="Search company, role, city…">
     <label class="toggle"><input type="checkbox" id="newOnly"> New this week only</label>
@@ -177,7 +187,7 @@
       <li>Expected MBB first-year MBA deadlines fall in <b>November 2026</b>, and many schools set their own dates. Your school's career office (e.g., Yale SOM CDO) will have the exact dates for your program.</li>
       <li>For China postings, also check the employer's WeChat campus-recruiting (校园招聘) account. Many China MBA intern roles are posted there first.</li>
       <li>"Careers portal" cards mean no 2027 MBA posting was confirmed yet. Bookmark the page and check back.</li>
-      <li><b>Live feed</b> cards come from Amazon Jobs, company Workday sites and a community-maintained MBA internship list. The agent reads each new posting once to fill in deadline, visa language and a short note. When a posting disappears, it moves to "Recently closed."</li>
+      <li><b>Live feed</b> cards come from Amazon Jobs, company Workday sites, Greenhouse and Teamtailor job boards (Point72, Coller Capital) and a community-maintained MBA internship list. The agent reads each new posting once to fill in deadline, visa language and a short note. When a posting disappears, it moves to "Recently closed."</li>
     </ul>
     <h3>Research sources</h3>
     <ul>
@@ -195,10 +205,11 @@
 <script>
 // Roles come from data.json, which the internship agent (scripts/agent.py) rewrites every 6 hours.
 // To add a hand-picked role, edit curated.json; the agent merges it in on its next run.
-const VISA_LABEL = { yes: "Sponsors", ask: "Not stated · ask", no: "No sponsorship", cn: "China work eligibility" };
-const TYPE_LABEL = { Consulting: "Consulting", LDP: "LDP / Rotational", Strategy: "Corp Strategy", Other: "Other MBA role" };
-const TYPE_ORDER = { Consulting: 0, LDP: 1, Strategy: 2, Other: 3 };
-const state = { region: "all", type: "all", q: "", showNo: false, newOnly: false };
+const VISA_LABEL = { yes: "Sponsors", ask: "Not stated · ask", no: "No sponsorship", cn: "China work eligibility", hk: "HK work visa" };
+const TYPE_LABEL = { Consulting: "Consulting", LDP: "LDP / Rotational", Strategy: "Corp Strategy", AM: "Asset Mgmt / Buy-side", Other: "Other MBA role" };
+const TYPE_ORDER = { Consulting: 0, LDP: 1, Strategy: 2, AM: 3, Other: 4 };
+const state = { region: "all", type: "all", level: "all", q: "", showNo: false, newOnly: false };
+const levelOf = r => r.level || "MBA";
 let ROLES = [];
 const TODAY = new Date(new Date().toDateString());
 
@@ -240,6 +251,7 @@ function render() {
   const rows = open.filter(r =>
     (state.region === "all" || r.region === state.region) &&
     (state.type === "all" || r.type === state.type) &&
+    (state.level === "all" || levelOf(r) === state.level) &&
     (state.showNo || r.visa !== "no") &&
     (!state.newOnly || r.new) &&
     (!q || [r.company, r.role, r.location, r.note].join(" ").toLowerCase().includes(q))
@@ -255,6 +267,7 @@ function render() {
       <div class="tags">
         <span class="tag region">${esc(r.region)}</span>
         <span class="tag">${TYPE_LABEL[r.type] || esc(r.type)}</span>
+        <span class="tag level">${levelOf(r) === "MBA" ? "MBA level" : "Analyst level"}</span>
         ${r.source !== "curated" ? `<span class="tag live">Live feed · ${esc(r.source)}</span>` : `<span class="tag">Curated</span>`}
       </div>
       <dl>
