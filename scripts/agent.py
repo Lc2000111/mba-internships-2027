@@ -57,6 +57,9 @@ WORKDAY_SITES = [
     ("Deutsche Bank / DWS", "db.wd3", "db", "DBWebsite", ["Hong Kong intern", "Hong Kong 2027 Summer Internship"], False),
     ("Citi", "citi.wd5", "citi", "2", ["Hong Kong Summer Analyst 2027", "Hong Kong intern"], False),
     ("Wellington Management", "wellington.wd5", "wellington", "External", ["Hong Kong intern"], False),
+    # Hong Kong / Chinese brokers (their summer internships mostly post in spring)
+    ("Haitong International", "htisec.wd3", "htisec", "hti_careers", ["intern", "2027 Summer"], False),
+    ("CITIC CLSA", "citicclsa.wd3", "citicclsa", "External", ["Internship", "Intern Hong Kong", "Summer Internship Programme"], False),
 ]
 # Greenhouse job boards: (company, board token). Hong Kong finance internships only.
 GREENHOUSE_BOARDS = [
@@ -214,6 +217,25 @@ def parse_date(s):
         return (date.today() - timedelta(days=int(m.group(1)))).isoformat()
     if re.search(r"posted (today|yesterday)", s, re.I):
         return (date.today() - timedelta(days=0 if "today" in s.lower() else 1)).isoformat()
+    return None
+
+
+DEADLINE_HINT = re.compile(r"(deadline|closing date|closes|application period|apply by|applications? (close|due))[^.•]{0,90}", re.I)
+DATE_IN_TEXT = re.compile(r"\b(\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d|"
+                          r"(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2},? 20\d\d)\b")
+
+
+def deadline_from_text(text):
+    """Find a deadline written in the posting text, e.g. 'Application Period: 26 October 2026 – 25 December 2026'."""
+    for m in DEADLINE_HINT.finditer(text or ""):
+        dates = DATE_IN_TEXT.findall(m.group(0))
+        for raw in reversed(dates):  # the last date in a range is the closing date
+            raw = raw.replace(",", "")
+            for fmt in ("%d %B %Y", "%B %d %Y"):
+                try:
+                    return datetime.strptime(raw, fmt).date().isoformat()
+                except ValueError:
+                    pass
     return None
 
 
@@ -519,6 +541,10 @@ def finish_role(role, ai, source):
     """Fill in type/visa/note using AI output when available, rules otherwise."""
     text = role.pop("_text", "")
     forced_type = role.pop("_type", None)
+    if not role.get("deadlineDate"):
+        found = deadline_from_text(text)
+        if found:
+            role["deadlineDate"], role["deadline"] = found, pretty_date(found)
     if ai:
         if ai.get("relevant") is False:
             return None
