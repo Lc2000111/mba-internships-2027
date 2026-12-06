@@ -104,7 +104,7 @@ GREENHOUSE_BOARDS = [
     ("Squarepoint Capital", "squarepointcapital"), ("Flow Traders", "flowtraders"), ("Jane Street", "janestreet"),
     ("DRW", "drweng"), ("Hudson River Trading", "wehrtyou"), ("Optiver", "optiverus"),
     ("Maven Securities", "mavensecuritiesholdingltd"), ("Eclipse Trading", "eclipsetrading"),
-    ("Y-Intercept", "yintercepthongkonglimited"),
+    ("Y-Intercept", "yintercepthongkonglimited"), ("DV Trading", "dvtrading"),
     # private equity, growth, secondaries
     ("KKR", "stage"), ("KKR", "staged"), ("TPG", "tpgcareers"), ("EQT", "eqtpartners"),
     ("Warburg Pincus", "warburgpincusllc"), ("General Atlantic", "generalatlantic"), ("StepStone", "stepstone"),
@@ -114,6 +114,7 @@ GREENHOUSE_BOARDS = [
 LEVER_SITES = []          # api.lever.co/v0/postings/<slug>
 ASHBY_ORGS = []           # api.ashbyhq.com/posting-api/job-board/<org>
 SMARTRECRUITERS = []      # api.smartrecruiters.com/v1/companies/<id>/postings
+WORKABLE = [("Capula", "capula-investment-management-ltd"), ("Polymer Capital", "polymer-capital")]  # Workable job widget
 # Oracle Recruiting Cloud sites: (company, host, site number, keyword searches). Hong Kong internships only.
 ORACLE_SITES = [
     ("J.P. Morgan", "jpmc.fa.oraclecloud.com", "CX_1001",
@@ -530,6 +531,20 @@ def source_smartrecruiters(companies=SMARTRECRUITERS):
     return stubs
 
 
+def source_workable(accounts=WORKABLE):
+    """Workable's public job widget (apply.workable.com/api/v1/widget/accounts/<slug>)."""
+    stubs = []
+    for company, slug in accounts:
+        for j in http_json(f"https://apply.workable.com/api/v1/widget/accounts/{slug}?details=true").get("jobs", []):
+            loc = ", ".join(x for x in (j.get("city"), j.get("country")) if x)
+            if not hk_finance_intern(j.get("title", ""), loc):
+                continue
+            link = j.get("url") or j.get("shortlink")
+            role = hk_role(company, j["title"], loc, link, j.get("published_on"), strip_html(j.get("description")))
+            stubs.append({"id": f"workable:{slug}:{j['shortcode']}", "url": link, "enrich": (lambda role=role: dict(role))})
+    return stubs
+
+
 def source_oracle(sites=ORACLE_SITES):
     """Oracle Recruiting Cloud (J.P. Morgan, Schroders) has a public JSON API."""
     stubs, seen = [], set()
@@ -644,6 +659,7 @@ SOURCES = (
     + [(f"Ashby: {c}", partial(source_ashby, [(c, x)])) for c, x in ASHBY_ORGS]
     + [(f"SmartRecruiters: {c}", partial(source_smartrecruiters, [(c, x)])) for c, x in SMARTRECRUITERS]
     + [(f"Teamtailor: {c}", partial(source_teamtailor, [(c, x)])) for c, x in TEAMTAILOR_SITES]
+    + [(f"Workable: {c}", partial(source_workable, [(c, x)])) for c, x in WORKABLE]
     + [(f"Oracle: {o[0]}", partial(source_oracle, [o])) for o in ORACLE_SITES]
     + [("Community list", source_community)]
 )

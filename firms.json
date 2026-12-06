@@ -49,8 +49,8 @@
  {"name": "Verition", "category": "Hedge fund", "url": "https://www.verition.com/internships", "feed": true, "note": ""},
  {"name": "Qube Research & Technologies", "category": "Hedge fund", "url": "https://www.qube-rt.com/careers", "feed": true, "note": ""},
  {"name": "Dymon Asia", "category": "Hedge fund", "url": "https://www.dymonasia.com/join-us/", "feed": true, "note": ""},
- {"name": "Capula", "category": "Hedge fund", "url": "https://www.capulaglobal.com/working-at-capula/careers/", "feed": false, "note": "2027 summer program reportedly includes Hong Kong."},
- {"name": "Polymer Capital", "category": "Hedge fund", "url": "https://careers.polymercapital.com", "feed": false, "note": ""},
+ {"name": "Capula", "category": "Hedge fund", "url": "https://www.capulaglobal.com/working-at-capula/careers/", "feed": true, "note": "2027 Trading and Research Summer Internship (Hong Kong)."},
+ {"name": "Polymer Capital", "category": "Hedge fund", "url": "https://careers.polymercapital.com", "feed": true, "note": ""},
  {"name": "Pinpoint Asset Management", "category": "Hedge fund", "url": "https://www.pinpointfund.com/career/", "feed": false, "note": ""},
  {"name": "LMR Partners", "category": "Hedge fund", "url": "https://www.lmrpartners.com/careers", "feed": false, "note": ""},
  {"name": "Oasis Management", "category": "Hedge fund", "url": "https://www.oasiscm.com/careers", "feed": false, "note": ""},
@@ -97,5 +97,7 @@
  {"name": "Haitong International", "category": "Chinese broker", "url": "https://www.htisec.com/en-us/careers", "feed": true, "note": ""},
  {"name": "CITIC CLSA", "category": "Chinese broker", "url": "https://www.clsa.com/internship-programme-2/", "feed": true, "note": ""},
  {"name": "CICC", "category": "Chinese broker", "url": "https://cicc.zhiye.com/custom/summer", "feed": false, "note": "Chinese-language portal; summer roles usually post Feb–Apr."},
- {"name": "Guotai Junan International", "category": "Chinese broker", "url": "https://www.gtjai.com/en/career", "feed": false, "note": ""}
+ {"name": "Guotai Junan International", "category": "Chinese broker", "url": "https://www.gtjai.com/en/career", "feed": false, "note": ""},
+ {"name": "DV Trading", "category": "Trading firm", "url": "https://boards.greenhouse.io/dvtrading", "feed": true, "note": "Hong Kong quant research and quant trading interns (DV QES)."},
+ {"name": "Jefferies", "category": "Bank", "url": "https://www.jefferies.com/careers/", "feed": false, "note": "2027 Hong Kong equity research and sales & trading summer analyst programs; uses an Oleeo portal the agent can't read."}
 ]
