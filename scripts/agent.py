@@ -142,7 +142,7 @@ FINANCE = re.compile(r"trad(er|ing)|quant|markets|equity (research|analyst)|rese
                      r"investment banking|capital markets|corporate banking|commercial banking|private bank|wealth|"
                      r"rates|fixed income|middle office|treasury|corporate access|\bM&A\b|summer analyst|"
                      r"jump trading|imc trading|tower research|squarepoint|flow traders|jane street|drw|"
-                     r"point72|schonfeld|exoduspoint", re.I)
+                     r"point72|schonfeld|exoduspoint|securities|clsa|haitong", re.I)
 US_STATES = ("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY "
              "NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY").split()
 US = re.compile(r"(?i:united states|remote|new york|san francisco|seattle)|\bU\.?S\.?A?\b|, (" + "|".join(US_STATES) + r")\b")
